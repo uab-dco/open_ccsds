@@ -1,0 +1,24 @@
+{
+  "version": 6,
+  "include": [
+    "../base.json"
+  ],
+  "configurePresets": [
+    {
+      "name": "analysis-scan",
+      "displayName": "Clang static analyzer; run through scan-build (dco-run scan)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "analysis-scan",
+      "configurePreset": "analysis-scan",
+      "jobs": 0
+    }
+  ]
+}

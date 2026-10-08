@@ -1,0 +1,22 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 25,
+    "patch": 0
+  },
+  "include": [
+    "devtool/preset/bin/bin-coverage.json",
+    "devtool/preset/bin/bin-dev.json",
+    "devtool/preset/bin/bin-fast.json",
+    "devtool/preset/bin/bin-hardened.json",
+    "devtool/preset/bin/bin-valgrind.json",
+    "devtool/preset/fuzz/fuzz-afl.json",
+    "devtool/preset/fuzz/fuzz-asan.json",
+    "devtool/preset/fuzz/fuzz-msan.json",
+    "devtool/preset/analysis/analysis-clang.json",
+    "devtool/preset/analysis/analysis-gcc.json",
+    "devtool/preset/analysis/analysis-scan.json",
+    "devtool/preset/profile/profile-default.json"
+  ]
+}

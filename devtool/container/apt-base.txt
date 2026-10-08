@@ -1,0 +1,30 @@
+# Packages of the base toolchain image. One per line; '#' starts a comment.
+# Versions are fixed by the Debian snapshot in the Containerfile, not here.
+build-essential      # g++ 14, make
+cmake
+ninja-build
+ccache
+git
+ca-certificates
+python3
+file
+xz-utils
+procps
+gdb
+# Clang family (coverage with MC/DC, sanitizers, libFuzzer, tidy, format)
+clang-19
+clang-tidy-19
+clang-format-19
+llvm-19
+lld-19
+libclang-rt-19-dev
+libc++-19-dev
+libc++abi-19-dev
+# Analysis and fuzzing
+valgrind
+cppcheck
+clang-tools-19
+lcov
+afl++
+libfiu-dev
+fiu-utils

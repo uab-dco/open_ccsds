@@ -1,0 +1,25 @@
+{
+  "version": 6,
+  "include": [
+    "../base.json"
+  ],
+  "configurePresets": [
+    {
+      "name": "analysis-gcc",
+      "displayName": "GCC -fanalyzer",
+      "inherits": "base",
+      "cacheVariables": {
+        "CMAKE_CXX_COMPILER": "g++",
+        "CMAKE_BUILD_TYPE": "Debug",
+        "DCO_GCC_ANALYZER": "ON"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "analysis-gcc",
+      "configurePreset": "analysis-gcc",
+      "jobs": 0
+    }
+  ]
+}

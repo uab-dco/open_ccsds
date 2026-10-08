@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+# Run anything inside the development container. One image, built once from
+# devtool/container/Containerfile, serves every project for building and testing.
+#
+#   devtool/bin/dco-run build-base         build the toolchain image
+#   devtool/bin/dco-run versions           print the exact toolchain versions
+#   devtool/bin/dco-run shell              interactive shell
+#   devtool/bin/dco-run check <preset>     configure, build and test one preset
+#   devtool/bin/dco-run coverage [project...]   coverage report of the library code (see dco-coverage)
+#   devtool/bin/dco-run scan               Clang static analyzer through scan-build; reports in build/scan-reports
+#   devtool/bin/dco-run <cmd...>           run a command in /work (the repo, bind-mounted)
+#
+# Engine: podman if present, else docker; override with DCO_ENGINE.
+set -euo pipefail
+
+root=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd -P)
+engine=${DCO_ENGINE:-$(command -v podman >/dev/null && echo podman || echo docker)}
+image=localhost/dco-base:latest
+
+build_base() {
+    "$engine" build -t "$image" -f "$root/devtool/container/Containerfile" "$root/devtool/container"
+}
+
+ensure_image() {
+    "$engine" image inspect "$image" >/dev/null 2>&1 || build_base
+}
+
+run() {
+    local userflags=(--user "$(id -u):$(id -g)")
+    [ "$engine" = podman ] && userflags=(--userns=keep-id)
+    local tty=()
+    [ -t 0 ] && tty=(-it)
+    "$engine" run --rm "${tty[@]}" "${userflags[@]}" -v "$root:/work" -w /work "$image" "$@"
+}
+
+case "${1:-}" in
+    build-base) build_base ;;
+    versions) ensure_image; run cat /etc/dco-toolchain.txt ;;
+    shell) ensure_image; run bash ;;
+    check)
+        ensure_image
+        run bash -c "cmake --preset $2 && cmake --build --preset $2 && { ctest --list-presets | grep -q \"\\\"$2\\\"\" && ctest --preset $2 || true; }" ;;
+    coverage) ensure_image; run devtool/bin/dco-coverage "${@:2}" ;;
+    scan)
+        ensure_image
+        run scan-build-19 --use-analyzer=/usr/lib/llvm-19/bin/clang --status-bugs \
+            -o /work/build/scan-reports bash -c \
+            'cmake --preset analysis-scan && cmake --build --preset analysis-scan --clean-first' ;;
+    "") sed -n '2,13p' "${BASH_SOURCE[0]}"; exit 1 ;;
+    *) ensure_image; run "$@" ;;
+esac

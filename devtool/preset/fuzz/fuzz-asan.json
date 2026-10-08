@@ -1,0 +1,25 @@
+{
+  "version": 6,
+  "include": [
+    "../base.json"
+  ],
+  "configurePresets": [
+    {
+      "name": "fuzz-asan",
+      "displayName": "libFuzzer + ASAN + UBSAN",
+      "inherits": "base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "RelWithDebInfo",
+        "DCO_SANITIZERS": "address;undefined",
+        "DCO_FUZZ_ENGINE": "libfuzzer"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "fuzz-asan",
+      "configurePreset": "fuzz-asan",
+      "jobs": 0
+    }
+  ]
+}

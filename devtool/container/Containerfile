@@ -1,0 +1,52 @@
+# Image of the devtool project: the toolchain every open_ccsds project builds on. Build and test happen only
+# inside images derived from this one, so the toolchain versions are known
+# exactly (see /etc/dco-toolchain.txt in the image, or `devtool/bin/dco-run versions`).
+#
+# Reproducibility: the base image is fixed by digest (debian:13, 2026-10-05) and
+# every package comes from a fixed snapshot of the Debian archive. To update,
+# change DEBIAN_DIGEST and SNAPSHOT together and review the toolchain report.
+#
+# Build with devtool/bin/dco-run build-base; works with podman or docker.
+
+ARG DEBIAN_DIGEST=sha256:913f6706df59a68922d1dd08f78c2476560a8d367897200a6005b00e5f67c2d5
+FROM docker.io/library/debian@${DEBIAN_DIGEST}
+
+ARG SNAPSHOT=20261007T000000Z
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN rm -f /etc/apt/sources.list.d/debian.sources \
+ && echo "deb [check-valid-until=no] http://snapshot.debian.org/archive/debian/${SNAPSHOT}/ trixie main" \
+      > /etc/apt/sources.list
+
+COPY apt-base.txt /tmp/apt-base.txt
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends $(sed 's/#.*//' /tmp/apt-base.txt) \
+ && rm -rf /var/lib/apt/lists/* /tmp/apt-base.txt
+
+# LLVM tools are installed versioned; expose the ones the presets use.
+ENV PATH=/usr/lib/llvm-19/bin:${PATH}
+
+# The container runs as the invoking user, who owns nothing in the image: keep
+# every cache in /tmp.
+ENV HOME=/tmp \
+    XDG_CACHE_HOME=/tmp/.cache \
+    CCACHE_DIR=/tmp/.ccache \
+    CC=clang CXX=clang++
+
+# Record exactly what is installed.
+RUN { \
+      echo "snapshot: ${SNAPSHOT}"; \
+      echo "debian: $(cat /etc/debian_version)"; \
+      echo "clang: $(clang --version | head -1)"; \
+      echo "gcc: $(g++ --version | head -1)"; \
+      echo "cmake: $(cmake --version | head -1)"; \
+      echo "ninja: $(ninja --version)"; \
+      echo "valgrind: $(valgrind --version)"; \
+      echo "cppcheck: $(cppcheck --version)"; \
+      echo "afl++: $(dpkg-query -W -f='${Version}' afl++)"; \
+      echo "libfiu: $(dpkg-query -W -f='${Version}' libfiu-dev)"; \
+      echo "llvm-cov: $(llvm-cov --version | grep -i version)"; \
+      echo "clang-tidy: $(clang-tidy-19 --version | grep -i version)"; \
+    } > /etc/dco-toolchain.txt
+
+WORKDIR /work

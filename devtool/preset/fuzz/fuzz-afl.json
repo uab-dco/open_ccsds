@@ -1,0 +1,26 @@
+{
+  "version": 6,
+  "include": [
+    "../base.json"
+  ],
+  "configurePresets": [
+    {
+      "name": "fuzz-afl",
+      "displayName": "AFL++ (afl-clang-fast++) + ASAN + UBSAN",
+      "inherits": "base",
+      "cacheVariables": {
+        "CMAKE_CXX_COMPILER": "afl-clang-fast++",
+        "CMAKE_BUILD_TYPE": "RelWithDebInfo",
+        "DCO_SANITIZERS": "address;undefined",
+        "DCO_FUZZ_ENGINE": "afl"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "fuzz-afl",
+      "configurePreset": "fuzz-afl",
+      "jobs": 0
+    }
+  ]
+}

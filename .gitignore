@@ -1,0 +1,19 @@
+build/
+.cache/
+compile_commands.json
+*.profraw
+*.profdata
+*.o
+*.a
+
+# Private side: never leaves the private remote
+private/
+**/sample/private/
+
+# Fuzzer working output (corpora worth keeping are copied under fuzz/corpus/)
+crash-*
+leak-*
+oom-*
+timeout-*
+fuzz-*.log
+.afl-showmap-temp-*

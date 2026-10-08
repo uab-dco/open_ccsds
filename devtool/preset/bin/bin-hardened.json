@@ -1,0 +1,33 @@
+{
+  "version": 6,
+  "include": [
+    "../base.json"
+  ],
+  "configurePresets": [
+    {
+      "name": "bin-hardened",
+      "displayName": "Optimized with hardening flags",
+      "inherits": "base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "RelWithDebInfo",
+        "DCO_HARDENED": "ON"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "bin-hardened",
+      "configurePreset": "bin-hardened",
+      "jobs": 0
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "bin-hardened",
+      "configurePreset": "bin-hardened",
+      "output": {
+        "outputOnFailure": true
+      }
+    }
+  ]
+}

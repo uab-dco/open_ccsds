@@ -1,0 +1,104 @@
+#!/usr/bin/env bash
+# Coverage report of the library code of each project: lines, functions, branches and MC/DC.
+#
+# Runs INSIDE the toolchain container (use: devtool/bin/dco-run coverage [project...]).
+#
+# What it does, per project (default: every project that has a src/ directory, devtool excluded):
+#   1. builds the bin-coverage preset (Clang source-based coverage with MC/DC, -O0)
+#   2. replays the corpora of each of the project's own harnesses through that harness:
+#        <project>/sample/in/<harness>/manual and <project>/sample/in/<harness>/auto, when they exist
+#   3. links the objects of those harnesses into one file for llvm-cov, merges the profiles
+#      (see "One object for llvm-cov" below) and prints the report restricted to <project>/src
+#   4. writes an HTML report with the uncovered lines, branches, MC/DC and each template
+#      instantiation to build/bin-coverage/report/<project>/index.html
+#
+# Scope rule: only <project>/src is measured. Harnesses, generators, format descriptions and
+# everything in devtool are test code and never part of a report.
+# A project is measured with its own harnesses and samples only, not with those of others.
+#
+# One object for llvm-cov. A binary may carry a placeholder record (hash 0, one region, count 0)
+# for an inline function or template instantiation that it mentions but never emits. Do NOT give
+# llvm-cov the harness binaries themselves (one plus -object ...): LLVM 19 looks each placeholder
+# up in the merged profile with hash 0, and when the hash of the real function has bit 60 set
+# (LLVM reads that bit as its "context sensitive" flag) the answer is "unknown function" instead
+# of "hash mismatch". The placeholder is then accepted as a function that never ran, and the real
+# records of the binaries listed later are skipped. Executed code shows as missed, depending on
+# the order of the binaries, and llvm-cov does not list those functions among the mismatches.
+# Within ONE object, llvm-cov replaces a placeholder with a real record in any order. So the
+# harnesses still run as separate binaries, and the report reads a file linked from all their
+# objects. That file is never executed; --allow-multiple-definition only lets the many
+# LLVMFuzzerTestOneInput link. With one object no mismatch is expected, so any
+# "mismatched data" warning is an error.
+#
+# What the numbers do not show:
+#   - a template that no harness instantiates has no record at all: it is not counted, neither
+#     as covered nor as missed (the same holds for a header that no harness includes, and for
+#     members of a class template that nothing uses);
+#   - in the table, a template counts once, with the figures of its best covered instantiation
+#     (each figure on its own), not the union or the sum of its instantiations. "Instantiations"
+#     counts how many of them ran at all. The HTML report shows each instantiation.
+set -euo pipefail
+
+cd "$(dirname "${BASH_SOURCE[0]}")/../.."
+root=$PWD
+preset=bin-coverage
+build=$root/build/$preset
+
+cmake --preset "$preset" > /dev/null
+cmake --build --preset "$preset"
+
+projects=("$@")
+if [ ${#projects[@]} -eq 0 ]; then
+    for dir in */; do
+        name=${dir%/}
+        if [ "$name" != devtool ] && [ -d "$name/src" ]; then projects+=("$name"); fi
+    done
+fi
+
+for project in "${projects[@]}"; do
+    echo
+    echo "=== $project ==="
+    profiles=$build/profile/$project
+    rm -rf "$profiles" "$build/report/$project"
+    mkdir -p "$profiles"
+
+    link_inputs=()
+    for binary in "$build/${project}_fuzz_"*; do
+        [ -x "$binary" ] || continue
+        target=$(basename "$binary"); harness=${target#"${project}_"}
+        corpora=()
+        for part in manual auto; do
+            [ -d "$project/sample/in/$harness/$part" ] && corpora+=("$project/sample/in/$harness/$part")
+        done
+        [ ${#corpora[@]} -gt 0 ] || continue
+        # The replay driver only reads the corpus directories. Never run a fuzzer here.
+        LLVM_PROFILE_FILE=$profiles/$harness.profraw "$binary" "${corpora[@]}" > /dev/null
+        mapfile -t objects < <(find "$build" -path "*/CMakeFiles/$target.dir/*.o" | sort)
+        if [ ${#objects[@]} -eq 0 ]; then echo "error: no object files of $target" >&2; exit 1; fi
+        link_inputs+=("${objects[@]}")
+    done
+    if [ ${#link_inputs[@]} -eq 0 ]; then echo "no harness with samples in $project"; continue; fi
+
+    # Only for llvm-cov to read, never run (see "One object for llvm-cov" at the top). A harness
+    # that links a further library needs it added here.
+    mapping=$profiles/coverage-map
+    clang++ -fprofile-instr-generate -fcoverage-mapping -Wl,--allow-multiple-definition \
+        "${link_inputs[@]}" "$build/devtool/libdco_fuzz_replay.a" -o "$mapping"
+
+    llvm-profdata merge -o "$profiles/all.profdata" "$profiles"/*.profraw
+
+    # The headers are compiled through the link build/<preset>/include/<project>; map them back.
+    equivalence=$build/include/$project,$root/$project/src
+    llvm-cov report "$mapping" -instr-profile="$profiles/all.profdata" \
+        -path-equivalence="$equivalence" -show-mcdc-summary -show-instantiation-summary \
+        "$root/$project/src" 2> "$profiles/report.log" || { cat "$profiles/report.log" >&2; exit 1; }
+    cat "$profiles/report.log" >&2
+    if grep -q 'mismatched data' "$profiles/report.log"; then
+        echo "error: llvm-cov dropped coverage data (list: llvm-cov report ... -dump)" >&2
+        exit 1
+    fi
+    llvm-cov show "$mapping" -instr-profile="$profiles/all.profdata" \
+        -path-equivalence="$equivalence" -format=html -show-branches=count -show-mcdc \
+        -show-instantiations -output-dir="$build/report/$project" "$root/$project/src" > /dev/null
+    echo "HTML report: build/$preset/report/$project/index.html"
+done

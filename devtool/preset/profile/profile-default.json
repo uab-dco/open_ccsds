@@ -1,0 +1,33 @@
+{
+  "version": 6,
+  "include": [
+    "../base.json"
+  ],
+  "configurePresets": [
+    {
+      "name": "profile-default",
+      "displayName": "Optimized with symbols and frame pointers, no sanitizers, for perf and callgrind",
+      "inherits": "base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "RelWithDebInfo",
+        "CMAKE_CXX_FLAGS": "-fno-omit-frame-pointer"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "profile-default",
+      "configurePreset": "profile-default",
+      "jobs": 0
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "profile-default",
+      "configurePreset": "profile-default",
+      "output": {
+        "outputOnFailure": true
+      }
+    }
+  ]
+}

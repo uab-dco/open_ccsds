@@ -1,0 +1,4 @@
+# Code style: LLVM with 4-space indent and 100 columns. Applied with clang-format 19 (in the toolchain container).
+BasedOnStyle: LLVM
+IndentWidth: 4
+ColumnLimit: 100

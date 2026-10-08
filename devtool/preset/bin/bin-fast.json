@@ -1,0 +1,33 @@
+{
+  "version": 6,
+  "include": [
+    "../base.json"
+  ],
+  "configurePresets": [
+    {
+      "name": "bin-fast",
+      "displayName": "Optimized, asserts off, no sanitizers",
+      "inherits": "base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "DCO_LTO": "ON"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "bin-fast",
+      "configurePreset": "bin-fast",
+      "jobs": 0
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "bin-fast",
+      "configurePreset": "bin-fast",
+      "output": {
+        "outputOnFailure": true
+      }
+    }
+  ]
+}

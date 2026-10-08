@@ -1,0 +1,25 @@
+{
+  "version": 6,
+  "include": [
+    "../base.json"
+  ],
+  "configurePresets": [
+    {
+      "name": "analysis-clang",
+      "displayName": "clang-tidy + cppcheck on every compile",
+      "inherits": "base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "DCO_CLANG_TIDY": "ON",
+        "DCO_CPPCHECK": "ON"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "analysis-clang",
+      "configurePreset": "analysis-clang",
+      "jobs": 0
+    }
+  ]
+}

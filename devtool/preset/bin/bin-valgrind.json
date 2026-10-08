@@ -1,0 +1,33 @@
+{
+  "version": 6,
+  "include": [
+    "../base.json"
+  ],
+  "configurePresets": [
+    {
+      "name": "bin-valgrind",
+      "displayName": "-O0, no sanitizers, for valgrind runs",
+      "inherits": "base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "DCO_FUZZ_ENGINE": "replay"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "bin-valgrind",
+      "configurePreset": "bin-valgrind",
+      "jobs": 0
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "bin-valgrind",
+      "configurePreset": "bin-valgrind",
+      "output": {
+        "outputOnFailure": true
+      }
+    }
+  ]
+}

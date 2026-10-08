@@ -1,0 +1,25 @@
+{
+  "version": 6,
+  "include": [
+    "../base.json"
+  ],
+  "configurePresets": [
+    {
+      "name": "fuzz-msan",
+      "displayName": "libFuzzer + MSAN (needs an instrumented libc++ for full use)",
+      "inherits": "base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "RelWithDebInfo",
+        "DCO_SANITIZERS": "memory",
+        "DCO_FUZZ_ENGINE": "libfuzzer"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "fuzz-msan",
+      "configurePreset": "fuzz-msan",
+      "jobs": 0
+    }
+  ]
+}

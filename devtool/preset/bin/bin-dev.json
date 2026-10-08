@@ -1,0 +1,33 @@
+{
+  "version": 6,
+  "include": [
+    "../base.json"
+  ],
+  "configurePresets": [
+    {
+      "name": "bin-dev",
+      "displayName": "Debug, ASAN+UBSAN",
+      "inherits": "base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "DCO_SANITIZERS": "address;undefined"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "bin-dev",
+      "configurePreset": "bin-dev",
+      "jobs": 0
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "bin-dev",
+      "configurePreset": "bin-dev",
+      "output": {
+        "outputOnFailure": true
+      }
+    }
+  ]
+}
