@@ -24,3 +24,4 @@ enable_testing()
 # comes first: its own CMakeLists.txt defines the replay driver the fuzz harnesses link.
 dco_add_project(devtool)
 dco_add_project(common)
+dco_add_project(ccsds123x0b2 DEPENDS common)
