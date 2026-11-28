@@ -1,0 +1,4 @@
+ok V=0 bits=13 M=0 I=0
+ok V=1 bits=10 M=1 I=1
+invalid
+ok V=15 bits=13 M=0 I=0
