@@ -1,0 +1,6 @@
+ok M=00 I=00
+ok M=10 I=10
+ok M=00 I=10
+ok M=01 I=11
+ok M=10 I=01
+ok M=11 I=00
