@@ -1,0 +1,3 @@
+SOURCE (sample-000002.121) = tiny_b-s16be-1x4x8.raw
+MD5 (sample-000002.121) = a86b773c570d37580af88529c5d58f73
+SIZE (sample-000002.121) = 77
