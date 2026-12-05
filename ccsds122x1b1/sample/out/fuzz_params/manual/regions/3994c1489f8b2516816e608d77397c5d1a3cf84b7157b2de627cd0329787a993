@@ -1,0 +1,10 @@
+valid
+blocks_per_band 200
+segments_per_band 13
+last_segment_blocks 8
+collections 7
+last_collection_segments 1
+collection_rows 32
+regions_per_collection 1
+region_count 7
+last_collection_regions 1
