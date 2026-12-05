@@ -1,0 +1,1 @@
+ok 20 start=1 end=1 count=0 dc=12 ac=10 pad=0 p2(limit=134217728 dcstop=0 bps=0 ss=3 fill=0) p3(s=16 optdc=1 optac=1) p4(dwt=float signed=0 depth=26 width=32 transpose=0 cwl=1 custom=0 w=0000000000)
