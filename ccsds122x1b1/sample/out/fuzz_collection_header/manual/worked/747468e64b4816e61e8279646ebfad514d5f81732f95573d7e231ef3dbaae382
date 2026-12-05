@@ -1,0 +1,4 @@
+bytes a50001c0
+bits 32
+mandatory user=165 segments=1 first=1 last=1 setup=0
+read ok
