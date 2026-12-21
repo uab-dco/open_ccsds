@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 179 28" role="img" aria-label="openCCSDS">
+  <g font-family="'URW Gothic', 'Century Gothic', Arial, sans-serif" font-weight="700" text-anchor="middle">
+    <text x="46" y="22" font-size="19" textLength="92" lengthAdjust="spacingAndGlyphs" fill="#4ea8ff">open<tspan fill="#3ddc97">CCSDS</tspan></text>
+  </g>
+  <!-- the box of the front page as a line drawing: antenna, body and a panel on each side -->
+  <g transform="translate(15 0)" fill="none" stroke="#4ea8ff" stroke-width="1.4" stroke-linejoin="round">
+    <path d="M131 7 V4"/><circle cx="131" cy="2.4" r="1.6"/>
+    <rect x="121" y="7" width="20" height="20" rx="2.5"/>
+    <path d="M121 17 H117 M141 17 H145"/>
+    <rect x="101" y="11" width="16" height="12" rx="1"/>
+    <rect x="145" y="11" width="16" height="12" rx="1"/>
+    <path d="M106.3 11 V23 M111.7 11 V23 M150.3 11 V23 M155.7 11 V23" stroke-width="0.9"/>
+  </g>
+</svg>
