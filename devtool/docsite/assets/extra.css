@@ -1,0 +1,265 @@
+:root {
+  --blue: #4ea8ff;
+  --green: #3ddc97;
+  --space-bg: #0a1020;
+  --space-deep: #060b17;
+  --surface: #111c33;
+  --surface-hover: #172645;
+  --ink: #e8eefb;
+  --muted: #9aabc9;
+  --ccsds-brand: var(--blue);
+  --page: 66rem;
+  --md-text-font: "URW Gothic", "Century Gothic", "Liberation Sans", Arial, Helvetica;
+  --md-code-font: "Liberation Mono", "DejaVu Sans Mono", monospace;
+}
+[data-md-color-scheme="slate"] {
+  --md-default-bg-color: var(--space-bg);
+  --md-default-fg-color: var(--ink);
+  --md-default-fg-color--light: var(--muted);
+  --md-typeset-color: #d3def2;
+  --md-typeset-a-color: var(--blue);
+  --md-accent-fg-color: var(--green);
+  --md-code-bg-color: var(--surface);
+  --md-footer-bg-color: var(--space-deep);
+}
+[data-md-color-scheme="slate"] .md-header { background-color: var(--space-deep); color: var(--ink); }
+[data-md-color-scheme="slate"] .md-tabs { background-color: var(--space-deep); color: var(--ink); border-bottom: 1px solid #1c2a49; }
+.md-tabs__link { opacity: 0.75; }
+.md-tabs__link--active, .md-tabs__item--active .md-tabs__link { color: var(--green); opacity: 1; }
+.md-grid { max-width: var(--page); }
+/* Little space between the top bar and the content, on every page. */
+.md-main__inner { margin-top: 0.3rem; }
+.md-content__inner { padding-top: 0; }
+.md-content__inner::before { display: none; }
+.md-sidebar { padding-top: 0.3rem; }
+.md-nav__title { color: var(--green); }
+.md-typeset h1 { font-weight: 700; color: var(--ink); margin-bottom: 0.6em; }
+.md-typeset h2 { border-bottom: 2px solid var(--ccsds-brand); padding-bottom: 0.2em; font-weight: 700; }
+.md-typeset .grid.cards > ul > li { border-top: 3px solid var(--ccsds-brand); border-radius: 0.2rem; }
+.md-typeset table:not([class]) th { background: #1b3b66; color: var(--ink); }
+.md-typeset table:not([class]) tr:nth-child(even) td { background: var(--surface); }
+/* The icon already shows the name. */
+.md-header__topic:first-child > .md-ellipsis { visibility: hidden; }
+.md-header__button.md-logo img,
+.md-nav__button.md-logo img { height: 1.8rem; width: auto; }
+
+/* The top edge of the footer is the horizon of the Earth seen from orbit: the crest of a very wide
+   ellipse, so that the arc meets the sides of the window at a shallow angle. */
+.site-footer {
+  position: relative; overflow: hidden; background: none; color: var(--muted);
+  margin-top: 1rem; padding-top: 2.2rem;
+}
+.site-footer::before {
+  content: ""; position: absolute; z-index: 0; top: 0.8rem; left: calc(50% - 100rem); width: 200rem; height: 28rem;
+  border-radius: 50%; background: var(--space-deep); border-top: 2px solid var(--green);
+  box-shadow: 0 -0.35rem 1.1rem -0.2rem rgba(61, 220, 151, 0.35);
+}
+.site-footer__inner { position: relative; z-index: 1; }
+.site-footer__inner {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 0.6rem 2rem; padding: 0.5rem 0.8rem; font-size: 0.7rem;
+}
+.site-footer__text { margin: 0; line-height: 1.7; }
+.site-footer__text a { color: var(--ccsds-brand); }
+.site-footer__logos { display: flex; align-items: center; gap: 1.5rem; }
+.site-footer__logos img { display: block; height: 2rem; width: auto; }
+
+.site-footer__licenses { display: flex; gap: 0.5rem; }
+.site-footer .license {
+  display: flex; align-items: center; gap: 0.3rem; padding: 0.15rem 0.6rem;
+  border: 1px solid var(--green); border-radius: 0.3rem; color: var(--green);
+}
+.site-footer .license:hover { background: var(--green); color: var(--space-deep); }
+.site-footer .license svg { width: 0.9rem; height: 0.9rem; fill: currentColor; }
+
+/* Index of the standards. */
+.md-typeset .std {
+  border: 2px solid var(--green); border-radius: 0.4rem; background: var(--surface);
+  padding: 0 1rem; margin: 0.8rem 0;
+}
+
+.md-typeset .std .num { display: block; font-size: 1.5rem; line-height: 1.3; color: var(--green); }
+
+/* The things to do with a standard, as buttons; the download is the filled one. */
+.md-typeset .std .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.md-typeset .std a.act {
+  padding: 0.35rem 0.9rem; border: 2px solid var(--green); border-radius: 0.4rem;
+  color: var(--green); font-weight: 700;
+}
+.md-typeset .std a.act.primary { background: var(--green); color: var(--space-deep); }
+.md-typeset .std a.act:hover { background: var(--ink); border-color: var(--ink); color: var(--space-deep); }
+
+/* Front page: the name in the middle, standards on the left, methodology on the right. */
+.infographic {
+  --reach: 1.4rem;
+  --space: 0.8rem;
+  --pad: 0.8rem;
+  --button: 3rem;
+  --button-line: calc(var(--pad) + var(--button) / 2);
+  display: grid; grid-template-columns: 1fr clamp(16rem, 35%, 23rem) 1fr; column-gap: var(--reach);
+  margin: 0 0 2rem;
+}
+.md-typeset .infographic p { margin: 0; }
+/* Standards are green, methodology is blue: boxes, lines and button of each side. */
+.side.standards, .section.to-left { --accent: var(--green); }
+.side.methodology, .section.to-right { --accent: var(--blue); }
+.side { display: flex; flex-direction: column; gap: var(--space); }
+.side.standards { padding-right: var(--reach); }
+.side.methodology { padding-left: var(--reach); }
+.side .node {
+  position: relative; flex: 1; display: flex; flex-direction: column; justify-content: center;
+  min-height: 2.6rem; box-sizing: border-box; padding: 0.15rem 0.5rem;
+  border: 1px solid var(--accent); border-radius: 0.4rem; background: var(--surface); line-height: 1.5;
+}
+.md-typeset .side a.node { color: inherit; }
+.md-typeset .side a.node:hover { background: var(--surface-hover); }
+.node .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.2rem 0.5rem; }
+.node strong { color: var(--ink); font-size: 0.72rem; }
+.node .sub { font-size: 0.65rem; color: var(--muted); }
+/* A box of a standard is clickable as a whole; its small buttons stay above that link. */
+.standards .node { position: relative; }
+.standards .node:hover { background: var(--surface-hover); }
+.node .stretch::after { content: ""; position: absolute; inset: 0; }
+.node .links a { position: relative; z-index: 1; }
+.node .links { display: flex; gap: 0.15rem; }
+.node .links a {
+  font-size: 0.5rem; line-height: 1.6; padding: 0 0.3rem;
+  border: 1px solid var(--green); border-radius: 1rem;
+}
+.md-typeset .node .links a { color: var(--green); }
+.md-typeset .node .links a:hover { background: var(--green); color: var(--space-deep); }
+/* Groups: a dashed frame with its name on the upper edge. */
+.side .group {
+  position: relative; flex: 1 1 auto; display: flex; flex-direction: column; gap: 0.3rem;
+  padding: 0.6rem 0.35rem 0.35rem; border: 1px dashed var(--accent); border-radius: 0.5rem;
+}
+.md-typeset .infographic .group .label {
+  position: absolute; top: -0.55rem; left: 0.7rem; padding: 0 0.4rem; background: var(--space-bg);
+  color: var(--accent); font-size: 0.55rem; font-weight: 700; line-height: 1.1rem; letter-spacing: 0.06em;
+  text-transform: uppercase; white-space: nowrap;
+}
+/* The methodology group names appear only where there is room for them. */
+@media screen and (max-width: 76em) {
+  .md-typeset .infographic .methodology .group .label { display: none; }
+}
+/* Connectors: each group draws its stub and its own stretch of the vertical line, so they always
+   meet. The last stretch reaches down to the height of the buttons of the central box. */
+.side .group::before, .side .group::after { content: ""; position: absolute; }
+.side .group::after { top: calc(50% - 1px); width: var(--reach); border-top: 2px solid var(--accent); }
+.side .group::before { top: calc(-1px - var(--space) / 2); bottom: calc(-1px - var(--space) / 2); border-left: 2px solid var(--accent); }
+.side .group:first-child::before { top: calc(50% - 1px); }
+.side .group:last-child::before { bottom: min(50% - 1px, var(--button-line)); }
+.side.standards .group::after { left: calc(100% + 1px); }
+.side.standards .group::before { left: calc(100% + var(--reach)); }
+.side.methodology .group::after { right: calc(100% + 1px); }
+.side.methodology .group::before { right: calc(100% + var(--reach)); }
+/* The central box; each of its two buttons receives the lines of its side. */
+.hub {
+  display: flex; flex-direction: column; align-self: stretch; text-align: center;
+  border: 2px solid var(--blue); border-radius: 0.7rem; background: var(--surface);
+}
+.hub-box {
+  flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 0.6rem;
+  padding: 1rem 0.8rem; border-radius: 0.55rem 0.55rem 0 0; color: var(--ink);
+  background: linear-gradient(160deg, #14305c, #0b3b45);
+}
+.md-typeset .hub-box h1 { margin: 0; color: var(--blue); font-size: 2.8rem; line-height: 1.1; white-space: nowrap; }
+.md-typeset .hub-box h1 span { color: var(--green); }
+/* The antenna on top: with the cards as panels, the whole figure is a satellite. */
+.hub { position: relative; margin-top: 1.3rem; }  /* room for the antenna */
+.hub::before, .hub::after { content: ""; position: absolute; left: 50%; }
+.hub::before { bottom: calc(100% + 2px); height: 0.9rem; margin-left: -1px; border-left: 2px solid var(--blue); }
+.hub::after {
+  bottom: calc(100% + 0.9rem); width: 0.5rem; height: 0.5rem; margin-left: -0.25rem; box-sizing: border-box;
+  border: 2px solid var(--blue); border-radius: 50%;
+}
+.hub-box p { font-size: 0.85rem; }
+.sections { display: flex; gap: var(--pad); padding: var(--pad); }
+.md-typeset .section {
+  position: relative; flex: 1; display: flex; align-items: center; justify-content: center;
+  height: var(--button); box-sizing: border-box; border: 2px solid var(--accent); border-radius: 0.4rem;
+  font-weight: 700; color: var(--accent);
+}
+.md-typeset .section:hover { background: var(--accent); color: var(--space-deep); }
+.section.to-left::before, .section.to-right::before {
+  content: ""; position: absolute; top: calc(50% - 1px); border-top: 2px solid var(--accent);
+  width: calc(var(--reach) + var(--pad) + 2px);
+}
+.section.to-left::before { right: calc(100% + 2px); }
+.section.to-right::before { left: calc(100% + 2px); }
+@media screen and (max-width: 60em) {
+  .infographic { grid-template-columns: 1fr; row-gap: 1rem; }
+  .hub { order: -1; }
+  .side.standards, .side.methodology { padding: 0; }
+  .side .group::before, .side .group::after, .section::before { display: none; }
+}
+
+/* A faint star field behind the page, turning slowly around its center. */
+body::before {
+  content: ""; position: fixed; top: 50%; left: 50%; width: 150vmax; height: 150vmax;
+  margin: -75vmax 0 0 -75vmax; background: url("stars.svg") center / contain no-repeat;
+  z-index: -1; pointer-events: none; animation: stars-turn 600s linear infinite;
+}
+@keyframes stars-turn { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  body::before { animation: none; }
+}
+
+/* A stream of bits from the central box down to the footer: the front page fills the window and
+   the stream takes what is left under the infographic. */
+.md-main:has(.bitstream) { display: flex; flex-direction: column; }
+.md-main:has(.bitstream) .md-main__inner { flex: 1 0 auto; width: 100%; }
+.md-content__inner:has(.bitstream) {
+  display: flex; flex-direction: column; height: calc(100% + 2.4rem); margin-bottom: -2.4rem; padding-bottom: 0;
+}
+.md-content__inner:has(.bitstream) .infographic { margin-bottom: 0; }
+/* The figure sits one third of the way down between the header and the horizon: a spacer half as tall as the stream. */
+.md-content__inner:has(.bitstream)::before { content: ""; display: block; flex: 1 1 0; height: 0; }
+/* The front page is meant to fit in one window: no space above the figure, and on wide screens
+   the whole page is scaled with the height of the window. */
+@media screen and (min-width: 76.25em) {
+  html:has(.bitstream) { font-size: clamp(13px, 2.2vh, 150%); }
+}
+.bitstream {
+  flex: 2 1 0; min-height: 1.5rem; width: 14.4rem; align-self: center; background: url("bits.svg") top center repeat-y;
+  /* Faded at the sides, and towards the bottom so that the bits vanish before the horizon. */
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 25%, #000 75%, transparent),
+    linear-gradient(to bottom, #000 90%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 25%, #000 75%, transparent),
+    linear-gradient(to bottom, #000 90%, transparent 100%);
+  mask-composite: intersect;
+  animation: bits-fall 9s linear infinite;
+}
+@keyframes bits-fall { to { background-position: center 308px; } }
+/* Narrow windows have no stream: keep the last box away from the footer. */
+@media screen and (max-width: 60em) {
+  .bitstream { display: none; }
+  .md-content__inner:has(.bitstream)::before { display: none; }
+  .md-content__inner:has(.bitstream) .infographic { margin-bottom: 2rem; }
+}
+@media (prefers-reduced-motion: reduce) { .bitstream { animation: none; } }
+
+/* One bar: the icon, then the sections, then the search. */
+@media screen and (min-width: 76.25em) {
+  .md-header {
+    display: flex; align-items: center; justify-content: flex-start;
+    padding: 0 max(0px, calc((100% - var(--page)) / 2));
+  }
+  .md-header__inner { display: contents; }
+  .md-header__title { order: 3; }
+  .md-header__option, .md-header__inner > label, .md-search { order: 4; }
+  .md-header > .md-tabs, [data-md-color-scheme="slate"] .md-header > .md-tabs {
+    order: 2; width: auto; border: 0; background: transparent;
+  }
+  .md-header > .md-tabs .md-grid { margin: 0; }
+}
+
+/* The status buttons of the tests, in one row: grey until the last run is known. */
+.ci-badges { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.8rem 0; }
+.md-typeset .ci-badges .ci {
+  padding: 0.1rem 0.7rem; border: 1px solid var(--muted); border-radius: 0.3rem;
+  font-size: 0.65rem; font-weight: 700; line-height: 1.4; color: var(--muted);
+}
+.md-typeset .ci-badges .ci.ok { background: var(--green); border-color: var(--green); color: var(--space-deep); }
+.md-typeset .ci-badges .ci.fail { background: #e5534b; border-color: #e5534b; color: var(--space-deep); }
