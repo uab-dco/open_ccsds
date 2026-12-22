@@ -1,6 +1,6 @@
 # CCSDS 124.0-B-1 tools
 
-<div class="downloads" data-standard="ccsds124x0b1"><a href="https://github.com/uab-dco/open_ccsds/releases/latest">Download the latest release</a></div>
+<div class="downloads" id="download" data-standard="ccsds124x0b1"><a href="https://github.com/uab-dco/open_ccsds/releases/latest">Download the latest release</a></div>
 
 CCSDS 124.0-B-1, Robust Compression of Fixed-Length Housekeeping Data, compresses a sequence of
 binary vectors without loss. Two command-line tools apply it to files: `ccsds124x0b1_compress` and

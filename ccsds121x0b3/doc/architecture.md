@@ -1,5 +1,7 @@
 # CCSDS 121.0-B-3 overview
 
+<div class="downloads" data-standard="ccsds121x0b3"><a href="https://github.com/uab-dco/open_ccsds/releases/latest">Download the latest release</a></div>
+
 CCSDS 121.0-B-3 (August 2020), Lossless Data Compression, is the general-purpose lossless coder of
 CCSDS. A preprocessor turns a sequence of samples into non-negative values that are usually small,
 and an adaptive entropy coder (Rice coding with a choice of code options per block) writes them.

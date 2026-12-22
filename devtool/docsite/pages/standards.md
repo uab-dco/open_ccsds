@@ -48,7 +48,7 @@ Lossless data compression
 
 Unit-delay preprocessor, adaptive entropy coder with every code option, file format and packets.
 
-[Compressor and decompressor](ccsds121x0b3/tools.md){ .act .primary }
+[Compressor and decompressor](ccsds121x0b3/tools.md#download){ .act .primary }
 [Documentation](ccsds121x0b3/architecture.md){ .act }
 [Source](https://github.com/uab-dco/open_ccsds/tree/main/ccsds121x0b3){ .act }
 { .actions }
@@ -66,7 +66,7 @@ Image data compression
 
 Integer and floating-point 2-D wavelet transforms, bit-plane encoder, rate limits and segment decoder.
 
-[Compressor and decompressor](ccsds122x0b2/tools.md){ .act .primary }
+[Compressor and decompressor](ccsds122x0b2/tools.md#download){ .act .primary }
 [Documentation](ccsds122x0b2/architecture.md){ .act }
 [Source](https://github.com/uab-dco/open_ccsds/tree/main/ccsds122x0b2){ .act }
 { .actions }
@@ -84,7 +84,7 @@ Spectral preprocessing transform
 
 Identity, integer wavelet, pairwise orthogonal and affine transforms, coupled to the 2-D coder of 122.0-B-2.
 
-[Compressor and decompressor](ccsds122x1b1/tools.md){ .act .primary }
+[Compressor and decompressor](ccsds122x1b1/tools.md#download){ .act .primary }
 [Documentation](ccsds122x1b1/architecture.md){ .act }
 [Source](https://github.com/uab-dco/open_ccsds/tree/main/ccsds122x1b1){ .act }
 { .actions }
@@ -100,7 +100,7 @@ Lossless and near-lossless compression
 
 Predictor and the sample-adaptive, hybrid and block-adaptive coders.
 
-[Compressor and decompressor](ccsds123x0b2/tools.md){ .act .primary }
+[Compressor and decompressor](ccsds123x0b2/tools.md#download){ .act .primary }
 [Documentation](ccsds123x0b2/architecture.md){ .act }
 [Source](https://github.com/uab-dco/open_ccsds/tree/main/ccsds123x0b2){ .act }
 { .actions }
@@ -118,7 +118,7 @@ Fixed-length housekeeping data
 
 Robust compressor and decompressor of its output vectors.
 
-[Compressor and decompressor](ccsds124x0b1/tools.md){ .act .primary }
+[Compressor and decompressor](ccsds124x0b1/tools.md#download){ .act .primary }
 [Documentation](ccsds124x0b1/architecture.md){ .act }
 [Source](https://github.com/uab-dco/open_ccsds/tree/main/ccsds124x0b1){ .act }
 { .actions }

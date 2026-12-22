@@ -1,6 +1,6 @@
 # CCSDS 122.1-B-1 tools
 
-<div class="downloads" data-standard="ccsds122x1b1"><a href="https://github.com/uab-dco/open_ccsds/releases/latest">Download the latest release</a></div>
+<div class="downloads" id="download" data-standard="ccsds122x1b1"><a href="https://github.com/uab-dco/open_ccsds/releases/latest">Download the latest release</a></div>
 
 CCSDS 122.1-B-1, Spectral Preprocessing Transform for Multispectral and Hyperspectral Image
 Compression, applies a transform along the bands of a cube before each band is coded by the 2D

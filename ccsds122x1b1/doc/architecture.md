@@ -1,5 +1,7 @@
 # CCSDS 122.1-B-1 overview
 
+<div class="downloads" data-standard="ccsds122x1b1"><a href="https://github.com/uab-dco/open_ccsds/releases/latest">Download the latest release</a></div>
+
 CCSDS 122.1-B-1 (September 2017, EC1), Spectral Preprocessing Transform for Multispectral and
 Hyperspectral Image Compression, applies a transform along the bands of a cube before each band is
 coded by the 2D image coder of CCSDS 122.0-B-2. It defines four transforms: identity, integer
