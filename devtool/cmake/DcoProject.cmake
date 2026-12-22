@@ -42,8 +42,10 @@ function(dco_add_project name)
             file(CREATE_LINK "${relative_src}" "${link}" SYMBOLIC RESULT link_result)
         endif()
         if(NOT link_result EQUAL 0)
-            message(WARNING "Cannot link ${link} (${link_result}); copying the headers of "
-                            "${name}. Run cmake again after editing them.")
+            if(NOT WIN32)
+                message(WARNING "Cannot link ${link} (${link_result}); copying the headers of "
+                                "${name}. Run cmake again after editing them.")
+            endif()
             file(COPY "${dir}/src/" DESTINATION "${link}")
         endif()
         target_include_directories(${name} INTERFACE "${include_root}")

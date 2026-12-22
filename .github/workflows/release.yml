@@ -91,8 +91,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       # The tests of the tools run the executables from CMake scripts: the machine must be able to
-      # run foreign executables by itself.
-      - uses: docker/setup-qemu-action@v3
+      # run foreign executables by itself, containers included. The packages of QEMU register all
+      # the processors; the docker action does not know 32-bit PowerPC.
+      - name: Run foreign executables
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y qemu-user-static
       - name: Build the toolchain images
         run: |
           devtool/bin/dco-run build-base
@@ -174,7 +178,7 @@ jobs:
           git config --global --add safe.directory '*'
           cmake -S . -B build/release -G Ninja -DCMAKE_BUILD_TYPE=Release -DDCO_LTO=OFF \
             -DDCO_WERROR=OFF -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_EXE_LINKER_FLAGS=-static
-          cmake --build build/release
+          cmake --build build/release -- -k 0
       - name: Test
         run: ctest --test-dir build/release -j4 --output-on-failure
       - name: Archives of binaries

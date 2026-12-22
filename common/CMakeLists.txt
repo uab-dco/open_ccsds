@@ -18,10 +18,17 @@ file(GLOB hw_headers CONFIGURE_DEPENDS RELATIVE "${hw_dir}" "${hw_dir}/*")
 set(hw_include_root "${CMAKE_CURRENT_BINARY_DIR}/hw_include")
 file(MAKE_DIRECTORY "${hw_include_root}/common")
 file(RELATIVE_PATH hw_relative "${hw_include_root}/common" "${hw_dir}")
-file(CREATE_LINK "${hw_relative}" "${hw_include_root}/common/hw" SYMBOLIC RESULT hw_link_result)
+if(WIN32)
+    # Links to directories are not reliable on Windows: the headers are copied.
+    set(hw_link_result 1)
+else()
+    file(CREATE_LINK "${hw_relative}" "${hw_include_root}/common/hw" SYMBOLIC RESULT hw_link_result)
+endif()
 if(NOT hw_link_result EQUAL 0)
-    message(WARNING "Cannot link ${hw_include_root}/common/hw (${hw_link_result}); copying the "
-                    "headers. Run cmake again after editing them.")
+    if(NOT WIN32)
+        message(WARNING "Cannot link ${hw_include_root}/common/hw (${hw_link_result}); copying the "
+                        "headers. Run cmake again after editing them.")
+    endif()
     file(COPY "${hw_dir}/" DESTINATION "${hw_include_root}/common/hw")
 endif()
 
