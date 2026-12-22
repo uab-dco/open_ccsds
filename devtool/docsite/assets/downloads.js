@@ -12,6 +12,8 @@
     ["-linux-x86_64", "Linux x86_64"],
     ["-linux-aarch64", "Linux aarch64"],
     ["-linux-riscv64", "Linux RISC-V 64"],
+    ["-linux-armv7hf", "Linux ARMv7"],
+    ["-linux-powerpc", "Linux PowerPC"],
     ["-macos-arm64", "macOS arm64"],
     ["-macos-x86_64", "macOS x86_64"],
     ["-windows-x86_64", "Windows x86_64"]

@@ -3,7 +3,7 @@
 #
 # A release is made by pushing a tag vMAJOR.MINOR.PATCH that matches the file VERSION.
 # It holds, per standard, the source package and one archive of binaries (compressor and
-# decompressor) for each platform: Linux on x86_64, aarch64 and RISC-V 64, macOS on arm64 and
+# decompressor) for each platform: Linux on x86_64, aarch64, RISC-V 64, 32-bit ARM and 32-bit big-endian PowerPC, macOS on arm64 and
 # x86_64, and Windows on x86_64. Software builds only.
 #
 # The builds and tests also run, without publishing, when binaries.yml calls this file: a push to dev
@@ -68,13 +68,23 @@ jobs:
           name: binaries-linux-${{ matrix.arch }}
           path: build/binaries/*
 
-  # Other processors, cross compiled in the container and tested under QEMU user mode.
+  # Other processors, cross compiled in the container and tested under QEMU user mode. The 32-bit
+  # targets cannot build the test harnesses whose reference models use 128-bit integers (the
+  # harnesses of 122.1-B-1, parts of those of 121.0-B-3 and 123.0-B-2): the build keeps going past
+  # them, every tool must exist, and the tests that cannot be built are excluded by name.
   binaries-cross:
     strategy:
       matrix:
         include:
           - preset: bin-cross-riscv64
             platform: linux-riscv64
+            exclude: '^$'
+          - preset: bin-cross-armhf
+            platform: linux-armv7hf
+            exclude: 'ccsds122x1b1|ccsds121x0b3_(expected|roundtrip_on_encoder_cases|encoder_on_roundtrip_cases|fuzz_(container|decode|encoder|reference_selftest|roundtrip))|ccsds123x0b2_fuzz_(predictor_(decode|extreme|params|reference|roundtrip)|sample_adaptive_(decode|extreme|params|reference|roundtrip)|tools_roundtrip)'
+          - preset: bin-cross-powerpc
+            platform: linux-powerpc
+            exclude: 'ccsds122x1b1|ccsds121x0b3_(expected|roundtrip_on_encoder_cases|encoder_on_roundtrip_cases|fuzz_(container|decode|encoder|reference_selftest|roundtrip))|ccsds123x0b2_fuzz_(predictor_(decode|extreme|params|reference|roundtrip)|sample_adaptive_(decode|extreme|params|reference|roundtrip)|tools_roundtrip)'
     runs-on: ubuntu-24.04
     env:
       DCO_ENGINE: docker
@@ -84,14 +94,23 @@ jobs:
         run: |
           devtool/bin/dco-run build-base
           devtool/bin/dco-run build-cross
-      - name: Build and test
+      - name: Build
         env:
           DCO_IMAGE: localhost/dco-cross:latest
         run: >
           devtool/bin/dco-run bash -c
           'cmake --preset ${{ matrix.preset }} &&
-          cmake --build --preset ${{ matrix.preset }} &&
-          ctest --preset ${{ matrix.preset }} -j4'
+          { cmake --build --preset ${{ matrix.preset }} -- -k 0 || true; }'
+      - name: Every tool is built
+        run: |
+          count=$(ls build/${{ matrix.preset }}/ccsds*_compress build/${{ matrix.preset }}/ccsds*_decompress | wc -l)
+          [ "$count" -eq 10 ] || { echo "$count tools of 10"; exit 1; }
+      - name: Test
+        env:
+          DCO_IMAGE: localhost/dco-cross:latest
+        run: >
+          devtool/bin/dco-run ctest --test-dir build/${{ matrix.preset }} -E '${{ matrix.exclude }}'
+          -j4 --output-on-failure
       - name: Archives of binaries
         run: devtool/bin/dco-binaries build/${{ matrix.preset }} ${{ matrix.platform }}
       - uses: actions/upload-artifact@v4
