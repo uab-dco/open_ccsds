@@ -3,6 +3,8 @@
 # devtool/container/Containerfile, serves every project for building and testing.
 #
 #   devtool/bin/dco-run build-base         build the toolchain image
+#   devtool/bin/dco-run build-cross        build the image with the cross toolchains (after build-base);
+#                                          use it with DCO_IMAGE=localhost/dco-cross:latest
 #   devtool/bin/dco-run versions           print the exact toolchain versions
 #   devtool/bin/dco-run shell              interactive shell
 #   devtool/bin/dco-run check <preset>     configure, build and test one preset
@@ -10,15 +12,19 @@
 #   devtool/bin/dco-run scan               Clang static analyzer through scan-build; reports in build/scan-reports
 #   devtool/bin/dco-run <cmd...>           run a command in /work (the repo, bind-mounted)
 #
-# Engine: podman if present, else docker; override with DCO_ENGINE.
+# Engine: podman if present, else docker; override with DCO_ENGINE. Image: DCO_IMAGE.
 set -euo pipefail
 
 root=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd -P)
 engine=${DCO_ENGINE:-$(command -v podman >/dev/null && echo podman || echo docker)}
-image=localhost/dco-base:latest
+image=${DCO_IMAGE:-localhost/dco-base:latest}
 
 build_base() {
     "$engine" build -t "$image" -f "$root/devtool/container/Containerfile" "$root/devtool/container"
+}
+
+build_cross() {
+    "$engine" build -t localhost/dco-cross:latest -f "$root/devtool/container/Containerfile.cross" "$root/devtool/container"
 }
 
 ensure_image() {
@@ -35,6 +41,7 @@ run() {
 
 case "${1:-}" in
     build-base) build_base ;;
+    build-cross) build_cross ;;
     versions) ensure_image; run cat /etc/dco-toolchain.txt ;;
     shell) ensure_image; run bash ;;
     check)

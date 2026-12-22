@@ -1,0 +1,14 @@
+# Cross toolchains and the user-mode emulator, on top of the base toolchain image: they build the
+# static binaries for other processors (32-bit ARM, RISC-V 64, 32-bit big-endian PowerPC) and run
+# the tests of those builds under QEMU. Build with devtool/bin/dco-run build-cross, after build-base.
+FROM localhost/dco-base:latest
+
+USER root
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends \
+      g++-14-arm-linux-gnueabihf libc6-dev-armhf-cross \
+      g++-14-riscv64-linux-gnu libc6-dev-riscv64-cross \
+      g++-14-powerpc-linux-gnu libc6-dev-powerpc-cross \
+      qemu-user \
+ && rm -rf /var/lib/apt/lists/*

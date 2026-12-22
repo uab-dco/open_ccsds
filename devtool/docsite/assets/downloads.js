@@ -6,10 +6,21 @@
   if (!boxes.length) { return; }
   var key = "release:latest";
 
+  var platforms = [
+    ["-linux-x86_64", "Linux x86_64"],
+    ["-linux-aarch64", "Linux aarch64"],
+    ["-linux-riscv64", "Linux RISC-V 64"],
+    ["-macos-arm64", "macOS arm64"],
+    ["-macos-x86_64", "macOS x86_64"],
+    ["-windows-x86_64", "Windows x86_64"]
+  ];
+
+  /* Position and text of the button of an archive; the source package comes last. */
   function label(name) {
-    if (name.indexOf("-linux-x86_64") >= 0) { return ["1", "Linux x86_64"]; }
-    if (name.indexOf("-linux-aarch64") >= 0) { return ["2", "Linux aarch64"]; }
-    return ["3", "Source package"];
+    for (var i = 0; i < platforms.length; i++) {
+      if (name.indexOf(platforms[i][0]) >= 0) { return [i, platforms[i][1]]; }
+    }
+    return [platforms.length, "Source package"];
   }
 
   function button(text, url) {
@@ -25,7 +36,7 @@
       var prefix = "openccsds-" + box.dataset.standard + "-";
       var archives = release.assets.filter(function (a) { return a.name.indexOf(prefix) === 0; });
       if (!archives.length) { return; }
-      archives.sort(function (a, b) { return label(a.name)[0] < label(b.name)[0] ? -1 : 1; });
+      archives.sort(function (a, b) { return label(a.name)[0] - label(b.name)[0]; });
       var checksums = release.assets.filter(function (a) { return a.name === "SHA256SUMS"; });
       var title = document.createElement("span");
       title.className = "downloads__title";
