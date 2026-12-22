@@ -1,0 +1,105 @@
+#!/usr/bin/env bash
+# Copyright (c) 2026 Miguel Hernández-Cabronero
+# Data Compression Observatory (DCO), Universitat Autònoma de Barcelona
+#
+# Make one self-contained source archive per standard: its directory, the standards it depends on,
+# common/, devtool/ and the files of the repository root.
+#
+# Usage: devtool/bin/dco-package [project...]    (default: every standard of CMakeLists.txt)
+# Output: build/package/openccsds-<project>-<version>.tar.gz
+set -euo pipefail
+
+root=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
+cd "$root"
+die() {
+    echo "dco-package: $*" >&2
+    exit 1
+}
+[ ! -e .publicignore ] || die "this tree has private files: run it on the exported public tree"
+
+version=$(head -n 1 VERSION)
+[[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-dev[0-9]+)?$ ]] || die "no version in the file VERSION"
+stamp=$(git log -1 --format=%ct)
+
+# Print the dependencies that CMakeLists.txt declares for a project.
+deps_of() {
+    sed -n "s/^dco_add_project($1 DEPENDS \(.*\))\$/\1/p" CMakeLists.txt
+}
+
+if [ $# -eq 0 ]; then
+    # shellcheck disable=SC2046
+    set -- $(sed -n 's/^dco_add_project(\(ccsds[0-9a-z]*\).*/\1/p' CMakeLists.txt)
+fi
+
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+mkdir -p build/package
+
+for project in "$@"; do
+    [ -d "$project" ] || die "no such project: $project"
+    dirs="devtool common $project"
+    pending=$project
+    while [ -n "$pending" ]; do
+        next=""
+        for p in $pending; do
+            for d in $(deps_of "$p"); do
+                case " $dirs " in
+                *" $d "*) ;;
+                *)
+                    dirs="$dirs $d"
+                    next="$next $d"
+                    ;;
+                esac
+            done
+        done
+        pending=$next
+    done
+
+    name=openccsds-$project-$version
+    stage=$work/$name
+    mkdir -p "$stage"
+    # Tracked files only: those of the root and of the directories of the package.
+    # shellcheck disable=SC2086
+    git ls-files -z -- ':(glob)*' $dirs | tar --null -T - -cf - | tar -xf - -C "$stage"
+
+    # Keep only the projects of the package in the root CMakeLists.txt.
+    awk -v keep=" $dirs " '
+        /^dco_add_project\(/ {
+            p = $0
+            sub(/^dco_add_project\(/, "", p)
+            sub(/[ )].*/, "", p)
+            if (index(keep, " " p " ") == 0) next
+        }
+        { print }
+    ' CMakeLists.txt >"$stage/CMakeLists.txt"
+
+    standard=$(echo "$project" | sed 's/^ccsds\([0-9]*\)x\([0-9]*\)b\([0-9]*\)$/\1.\2-B-\3/')
+    contents=""
+    for d in $dirs; do
+        contents="$contents${contents:+, }\`$d/\`"
+    done
+    cat >"$stage/README.md" <<README
+# openCCSDS: CCSDS $standard
+
+Source package of CCSDS $standard from openCCSDS (https://github.com/uab-dco/open_ccsds ),
+version $version. It holds $contents.
+
+## Build and test
+
+Builds run in a container (podman or docker):
+
+\`\`\`sh
+devtool/bin/dco-run build-base
+devtool/bin/dco-run check bin-dev
+\`\`\`
+
+## License
+
+\`Apache-2.0 OR BSD-3-Clause\`, at your option: see \`LICENSE-APACHE\`, \`LICENSE-BSD-3-Clause\`
+and \`NOTICE\`.
+README
+
+    tar --sort=name --owner=0 --group=0 --numeric-owner --mtime="@$stamp" -C "$work" -cf - "$name" |
+        gzip -n >"build/package/$name.tar.gz"
+    echo "build/package/$name.tar.gz ($dirs)"
+done
