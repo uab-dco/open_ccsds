@@ -44,6 +44,7 @@
 #include <ccsds124x0b1/core/status.hpp>
 #include <ccsds124x0b1/raw_vectors.hpp>
 
+#include <algorithm>
 #include <cstddef>
 #include <cstdint>
 #include <expected>
