@@ -1,0 +1,7 @@
+valid
+blocks_per_band 64
+segments_per_band 4
+last_segment_blocks 16
+collections 4
+last_collection_segments 1
+collection_rows 16
