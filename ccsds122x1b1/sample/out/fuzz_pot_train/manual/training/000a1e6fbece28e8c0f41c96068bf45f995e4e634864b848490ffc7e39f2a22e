@@ -1,0 +1,5 @@
+omega=9 balanced N=4
+variance_x 3
+variance_y 300
+covariance 30
+b=1 c=-128

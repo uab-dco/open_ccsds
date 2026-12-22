@@ -1,0 +1,5 @@
+bytes 000000600000fa8c4300
+bits 80
+mandatory user=0 segments=65536 first=0 last=1 setup=1
+setup bands=65536 up=15 down=10 signed=1 depth=12 word=2 transform=3
+read ok

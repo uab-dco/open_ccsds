@@ -1,0 +1,3 @@
+iwt N=3 depth=8 signed 32
+single [0 5 -8]
+five [3 5 -8]

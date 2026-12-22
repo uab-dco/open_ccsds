@@ -1,0 +1,5 @@
+bytes ff0002a0000100000000000000000000
+bits 128
+mandatory user=255 segments=2 first=1 last=0 setup=1
+setup bands=1 up=0 down=0 signed=0 depth=16 word=8 transform=0
+read ok

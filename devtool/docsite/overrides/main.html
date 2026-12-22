@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block footer %}
+<footer class="md-footer site-footer">
+  <div class="md-grid site-footer__inner">
+    <div class="site-footer__licenses" title="Dual licensed, at the user's option">
+      <a class="license" href="https://www.apache.org/licenses/LICENSE-2.0">
+        {% include ".icons/material/scale-balance.svg" %}<span>Apache-2.0</span>
+      </a>
+      <a class="license" href="https://opensource.org/license/bsd-3-clause">
+        {% include ".icons/material/scale-balance.svg" %}<span>BSD-3-Clause</span>
+      </a>
+    </div>
+    <p class="site-footer__text">
+      Maintained by the <a href="https://dco.uab.cat/">Data Compression Observatory</a> - DEIC - UAB
+    </p>
+    <div class="site-footer__logos">
+      <img src="{{ 'assets/logo-deic.png' | url }}" alt="DEIC">
+      <img src="{{ 'assets/logo-uab.svg' | url }}" alt="Universitat Autònoma de Barcelona">
+    </div>
+  </div>
+</footer>
+{% endblock %}
+
+{# Visit counts: GoatCounter, without cookies. The counter is named by the address in data-goatcounter. #}
+{% block scripts %}
+{{ super() }}
+<script data-goatcounter="https://dco.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+{% endblock %}

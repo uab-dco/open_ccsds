@@ -1,0 +1,80 @@
+# Copyright (c) 2026 Miguel Hernández-Cabronero
+# Data Compression Observatory (DCO), Universitat Autònoma de Barcelona
+#
+# A release is made by pushing a tag vMAJOR.MINOR.PATCH that matches the file VERSION.
+# It holds, per standard, the source package and one archive of binaries (compressor and
+# decompressor) for each architecture. Software builds only.
+name: release
+
+on:
+  push:
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
+
+permissions:
+  contents: read
+
+jobs:
+  source:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the tag against the version
+        run: |
+          version=$(head -n 1 VERSION)
+          [ "v$version" = "$GITHUB_REF_NAME" ] || { echo "tag $GITHUB_REF_NAME, version $version"; exit 1; }
+      - name: Source packages
+        run: devtool/bin/dco-package
+      - uses: actions/upload-artifact@v4
+        with:
+          name: source
+          path: build/package/*.tar.gz
+
+  binaries:
+    strategy:
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            arch: x86_64
+          - runner: ubuntu-24.04-arm
+            arch: aarch64
+    runs-on: ${{ matrix.runner }}
+    env:
+      DCO_ENGINE: docker
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the toolchain image
+        run: devtool/bin/dco-run build-base
+      # Static, so that the binaries do not depend on the C library of the machine; without
+      # link-time optimization, because the static binaries made with it crash at start.
+      - name: Build, statically linked, optimized
+        run: >
+          devtool/bin/dco-run bash -c
+          'cmake --preset bin-fast -DDCO_LTO=OFF -DCMAKE_EXE_LINKER_FLAGS=-static &&
+          cmake --build --preset bin-fast'
+      - name: Test
+        run: devtool/bin/dco-run ctest --test-dir build/bin-fast -j4 --output-on-failure
+      - name: Archives of binaries
+        run: devtool/bin/dco-binaries build/bin-fast ${{ matrix.arch }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: binaries-${{ matrix.arch }}
+          path: build/binaries/*.tar.gz
+
+  publish:
+    needs: [source, binaries]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: assets
+          merge-multiple: true
+      - name: Checksums and release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd assets
+          sha256sum *.tar.gz > SHA256SUMS
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" \
+            --title "openCCSDS ${GITHUB_REF_NAME#v}" --generate-notes *.tar.gz SHA256SUMS
