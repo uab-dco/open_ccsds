@@ -1,0 +1,30 @@
+// Copyright (c) 2026 Miguel Hernández-Cabronero
+// Data Compression Observatory (DCO), Universitat Autònoma de Barcelona
+//
+// Small pieces shared by the harnesses of ccsds121x0b3. Test code, not library code.
+//
+// Local copy of the same file of ccsds124x0b1, unchanged except for the namespace.
+#ifndef CCSDS121X0B3_FUZZ_TEST_SUPPORT_HPP
+#define CCSDS121X0B3_FUZZ_TEST_SUPPORT_HPP
+
+#include <cstdio>
+#include <cstdlib>
+#include <source_location>
+
+namespace testing121 {
+
+/// A property of a harness. Aborts, saying where, when it does not hold.
+///
+/// @param[in] holds whether the property holds.
+/// @param[in] where the place of the call.
+inline void require(bool holds, std::source_location where = std::source_location::current()) {
+    if (!holds) {
+        static_cast<void>(std::fprintf(stderr, "property violated at %s:%u\n", where.file_name(),
+                                       static_cast<unsigned>(where.line())));
+        std::abort();
+    }
+}
+
+} // namespace testing121
+
+#endif // CCSDS121X0B3_FUZZ_TEST_SUPPORT_HPP

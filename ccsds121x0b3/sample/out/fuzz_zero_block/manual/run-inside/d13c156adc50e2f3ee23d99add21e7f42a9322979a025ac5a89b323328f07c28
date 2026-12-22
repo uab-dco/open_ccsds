@@ -1,0 +1,7 @@
+block
+zero 2 fs 01
+block
+zero 4 fs 0001
+zero 2 fs 01
+block
+zero 1 fs 1

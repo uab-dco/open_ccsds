@@ -1,0 +1,10 @@
+column up-to-8
+zero-block 0000
+second-extension 0001
+k0 001
+k1 010
+k2 011
+k3 100
+k4 101
+k5 110
+no-compression 111
