@@ -1,5 +1,7 @@
 # CCSDS 121.0-B-3 tools
 
+<div class="downloads" data-standard="ccsds121x0b3"><a href="https://github.com/uab-dco/open_ccsds/releases/latest">Download the latest release</a></div>
+
 CCSDS 121.0-B-3, Lossless Data Compression, compresses a sequence of samples without loss. Two
 command-line tools apply it to files: `ccsds121x0b3_compress` and `ccsds121x0b3_decompress`, one
 source file each in `../main/`. Both are thin layers over the library (`../src/ccsds121.hpp`,

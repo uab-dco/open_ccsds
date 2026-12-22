@@ -1,5 +1,7 @@
 # CCSDS 122.0-B-2 tools
 
+<div class="downloads" data-standard="ccsds122x0b2"><a href="https://github.com/uab-dco/open_ccsds/releases/latest">Download the latest release</a></div>
+
 CCSDS 122.0-B-2, Image Data Compression, compresses images with a wavelet transform and a
 bit-plane coder. Two command-line tools apply it to raw image files: `ccsds122x0b2_compress` and
 `ccsds122x0b2_decompress`, one source file each in `../main/`. Both are thin layers over the
