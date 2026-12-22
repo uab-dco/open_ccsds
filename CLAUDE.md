@@ -12,7 +12,7 @@ a child project of the DCO (Data Compression Observatory). One directory per sta
 `devtool/` holds the common development tools (build options, test framework, fuzz driver) and
 `common/` the code that every standard shares.
 
-Author: Miguel Hernández-Cabronero. License: `Apache-2.0 OR BSD-3-Clause`, at the user's option.
+Made by the Data Compression Observatory (https://dco.uab.cat/). License: `Apache-2.0 OR BSD-3-Clause`, at the user's option.
 
 ## Rules
 
