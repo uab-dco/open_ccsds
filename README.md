@@ -5,12 +5,13 @@ Blue Books. A project of the Data Compression Observatory (DCO), Universitat Aut
 
 Author: Miguel Hernández-Cabronero.
 
-[![123.0-B-2](https://github.com/uab-dco/open_ccsds/actions/workflows/ccsds123x0b2.yml/badge.svg)](https://github.com/uab-dco/open_ccsds/actions/workflows/ccsds123x0b2.yml) [![124.0-B-1](https://github.com/uab-dco/open_ccsds/actions/workflows/ccsds124x0b1.yml/badge.svg)](https://github.com/uab-dco/open_ccsds/actions/workflows/ccsds124x0b1.yml)
+[![121.0-B-3](https://github.com/uab-dco/open_ccsds/actions/workflows/ccsds121x0b3.yml/badge.svg)](https://github.com/uab-dco/open_ccsds/actions/workflows/ccsds121x0b3.yml) [![123.0-B-2](https://github.com/uab-dco/open_ccsds/actions/workflows/ccsds123x0b2.yml/badge.svg)](https://github.com/uab-dco/open_ccsds/actions/workflows/ccsds123x0b2.yml) [![124.0-B-1](https://github.com/uab-dco/open_ccsds/actions/workflows/ccsds124x0b1.yml/badge.svg)](https://github.com/uab-dco/open_ccsds/actions/workflows/ccsds124x0b1.yml)
 
 ## Standards
 
 | Directory | Standard | Title | Issue |
 |---|---|---|---|
+| [`ccsds121x0b3/`](ccsds121x0b3/) | CCSDS 121.0-B-3 | Lossless Data Compression | Blue Book, August 2020 |
 | [`ccsds123x0b2/`](ccsds123x0b2/) | CCSDS 123.0-B-2 | Low-Complexity Lossless and Near-Lossless Multispectral and Hyperspectral Image Compression | Blue Book, February 2019, with corrigenda |
 | [`ccsds124x0b1/`](ccsds124x0b1/) | CCSDS 124.0-B-1 | Robust Compression of Fixed-Length Housekeeping Data | Blue Book, February 2023 |
 
@@ -101,6 +102,9 @@ header given without an image is reproduced.
 
 | Standard | Test vectors | Result |
 |---|---|---|
+| CCSDS 121.0-B-3 | compressed files | 3186 of 3186 identical |
+|  | headers (images not used) | 3509 of 3509 identical |
+|  | files the test data require to be refused | 13707 of 13707 refused |
 | CCSDS 123.0-B-2 | compressed images | 2036 of 2038 identical (see the note) |
 |  | headers | 10000 of 10000 identical |
 |  | files the test data require to be refused | 9471 of 9554 refused (757 of them in a separate run, over 2^26 samples); the 83 accepted are reproduced byte for byte by the compressor, and no clause of the standard was found that they break (for 17 of them the data themselves show that the header is valid) |
