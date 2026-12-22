@@ -1,0 +1,2 @@
+decoded S=1 bitdepth_dc=1 bitdepth_ac=3 end=data_ended end_bit=40 consumed=5
+block 0: dc=0 dc_unknown=0 ac_nonzero=none ac_unknown=3x63
