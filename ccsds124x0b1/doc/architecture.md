@@ -1,5 +1,7 @@
 # CCSDS 124.0-B-1 overview
 
+<div class="downloads" data-standard="ccsds124x0b1"><a href="https://github.com/uab-dco/open_ccsds/releases/latest">Download the latest release</a></div>
+
 CCSDS 124.0-B-1 (February 2023), Robust Compression of Fixed-Length Housekeeping Data, compresses
 a sequence of binary vectors of F bits without loss, one output vector for each input vector, in a
 way that tolerates lost packets.

@@ -1,5 +1,7 @@
 # CCSDS 123.0-B-2 overview
 
+<div class="downloads" data-standard="ccsds123x0b2"><a href="https://github.com/uab-dco/open_ccsds/releases/latest">Download the latest release</a></div>
+
 CCSDS 123.0-B-2, Low-Complexity Lossless and Near-Lossless Multispectral and Hyperspectral Image
 Compression, predicts each sample of a cube from its neighbors in the same and in previous bands
 and codes the prediction errors with one of three entropy coders.

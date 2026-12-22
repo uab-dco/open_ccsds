@@ -267,7 +267,7 @@ body::before {
 /* The download links of the latest release at the top of a tools page. */
 .latest-release { margin: 0.8rem 0; }
 .latest-release a { display: inline-block; }
-.downloads { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin: 0.8rem 0 1.2rem; }
+.downloads { scroll-margin-top: 4rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin: 0.8rem 0 1.2rem; }
 .downloads__title { color: var(--muted); font-size: 0.7rem; margin-right: 0.2rem; }
 .md-typeset .latest-release .download,
 .md-typeset .downloads .download, .md-typeset .downloads > a {
