@@ -1,0 +1,4 @@
+layout
+bx=3 by=17 segs=4 colls=2 R'=1 S_last=3 regions=17 K=16 K'=1
+bx=8 by=8 segs=4 colls=4 R'=1 S_last=16 regions=16 K=4 K'=4
+bx=13 by=5 segs=5 colls=1 R'=5 S_last=1 regions=3 K=8 K'=3

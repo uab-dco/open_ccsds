@@ -1,0 +1,31 @@
+multilevel_plans
+NZ=1
+R:
+NZ=2
+L1 M=2 p=1 b=FF op0(x=0,y=1,bal)
+R: D1.0
+NZ=3
+L1 M=3 p=1 b=FFF op0(x=0,y=1,bal) U=2
+L2 M=2 p=1 b=FT op0(x=0,y=1,unb)
+R: D2.0 D1.0
+NZ=5
+L1 M=5 p=2 b=FFFFF op0(x=0,y=1,bal) op1(x=2,y=3,bal) U=4
+L2 M=3 p=1 b=FFT op0(x=1,y=2,unb) U=0
+L3 M=2 p=1 b=TF op0(x=1,y=0,unb)
+R: D3.0 D2.0 D1.0 D1.1
+NZ=6
+L1 M=6 p=3 b=FFFFFF op0(x=0,y=1,bal) op1(x=2,y=3,bal) op2(x=4,y=5,bal)
+L2 M=3 p=1 b=FFF op0(x=1,y=2,bal) U=0
+L3 M=2 p=1 b=TF op0(x=1,y=0,unb)
+R: D3.0 D2.0 D1.0 D1.1 D1.2
+NZ=7
+L1 M=7 p=3 b=FFFFFFF op0(x=0,y=1,bal) op1(x=2,y=3,bal) op2(x=4,y=5,bal) U=6
+L2 M=4 p=2 b=FFFT op0(x=0,y=1,bal) op1(x=2,y=3,unb)
+L3 M=2 p=1 b=FF op0(x=0,y=1,bal)
+R: D3.0 D2.0 D2.1 D1.0 D1.1 D1.2
+NZ=8
+L1 M=8 p=4 b=FFFFFFFF op0(x=0,y=1,bal) op1(x=2,y=3,bal) op2(x=4,y=5,bal) op3(x=6,y=7,bal)
+L2 M=4 p=2 b=FFFF op0(x=0,y=1,bal) op1(x=2,y=3,bal)
+L3 M=2 p=1 b=FF op0(x=0,y=1,bal)
+R: D3.0 D2.0 D2.1 D1.0 D1.1 D1.2 D1.3
+
