@@ -90,6 +90,9 @@ jobs:
       DCO_ENGINE: docker
     steps:
       - uses: actions/checkout@v4
+      # The tests of the tools run the executables from CMake scripts: the machine must be able to
+      # run foreign executables by itself.
+      - uses: docker/setup-qemu-action@v3
       - name: Build the toolchain images
         run: |
           devtool/bin/dco-run build-base

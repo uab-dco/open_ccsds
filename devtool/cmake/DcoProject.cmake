@@ -35,7 +35,12 @@ function(dco_add_project name)
         endif()
         # Relative target, so the link also resolves outside the container that built it.
         file(RELATIVE_PATH relative_src "${include_root}" "${dir}/src")
-        file(CREATE_LINK "${relative_src}" "${link}" SYMBOLIC RESULT link_result)
+        if(WIN32)
+            # Links to directories are not reliable on Windows: the headers are copied.
+            set(link_result 1)
+        else()
+            file(CREATE_LINK "${relative_src}" "${link}" SYMBOLIC RESULT link_result)
+        endif()
         if(NOT link_result EQUAL 0)
             message(WARNING "Cannot link ${link} (${link_result}); copying the headers of "
                             "${name}. Run cmake again after editing them.")
