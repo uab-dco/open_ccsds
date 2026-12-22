@@ -1,0 +1,1 @@
+packets=4096 technique=1 n=16 J=64 r=4096 set=restricted sense=signed preprocessor=bypass l=4096 ics=0
