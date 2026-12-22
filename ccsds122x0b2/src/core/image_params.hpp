@@ -13,6 +13,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <limits>
 
 namespace ccsds122 {
 
@@ -70,6 +71,17 @@ struct ImageGeometry {
         params.bit_depth <= max_pixel_bit_depth(params.integer_dwt, params.signed_pixels);
     return (width_ok && height_ok && depth_ok) ? Status::Ok : Status::InvalidParameter;
 }
+
+/// Largest number of coefficients of a padded image that a target can address, with room for the
+/// eight bytes of the largest element (the float DWT): for a target whose std::size_t is narrower
+/// than 64 bits, the arrays of larger images could not be indexed or allocated. No image allowed by
+/// the standard reaches this limit with a 64-bit std::size_t.
+inline constexpr std::uint64_t kMaxAddressableCoefficients =
+    std::uint64_t{std::numeric_limits<std::size_t>::max()} / 8U;
+
+/// Whether this target has narrower addresses than 64 bits, so that some images allowed by the
+/// standard cannot be handled (see kMaxAddressableCoefficients).
+inline constexpr bool kNarrowAddresses = sizeof(std::size_t) < sizeof(std::uint64_t);
 
 /// @req 3.2.5, 4.1 The padded size and the block structure of an image.
 ///

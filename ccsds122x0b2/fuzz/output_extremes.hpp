@@ -105,12 +105,22 @@ inline std::string check_extreme_sizes(const inputfmt::extremes::Input &in) {
     require(g.padded_width == padded_width && g.padded_height == padded_height);
     require(g.pad_rows == padded_height - image.height && g.pad_rows < 8U);
     require(g.block_count == padded_width / 8U * (padded_height / 8U));
-    const WorkspaceSizes sizes = workspace_sizes(image, blocks);
-    require(sizes.pixels == std::uint64_t{image.width} * image.height);
-    require(sizes.coefficients == padded_width * padded_height);
-    require(sizes.blocks == std::min<std::uint64_t>(blocks, g.block_count));
-    require(sizes.segment == sizes.blocks * 64U &&
-            sizes.scratch == std::max(padded_width, padded_height));
+    if (padded_width * padded_height > kMaxAddressableCoefficients) {
+        // A target with narrow addresses refuses what it could not address; the output is the
+        // same for every target.
+        FrameParams frame;
+        frame.image = image;
+        frame.segment_blocks = blocks;
+        frame.code_word_bytes = 1;
+        require(!validate_frame_params(frame).has_value());
+    } else {
+        const WorkspaceSizes sizes = workspace_sizes(image, blocks);
+        require(sizes.pixels == std::uint64_t{image.width} * image.height);
+        require(sizes.coefficients == padded_width * padded_height);
+        require(sizes.blocks == std::min<std::uint64_t>(blocks, g.block_count));
+        require(sizes.segment == sizes.blocks * 64U &&
+                sizes.scratch == std::max(padded_width, padded_height));
+    }
     const std::uint64_t count = segment_count(g.block_count, blocks);
     require(count == (g.block_count + blocks - 1U) / blocks);
     require(blocks_in_segment(g.block_count, blocks, count - 1U) ==
