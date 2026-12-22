@@ -1,0 +1,5 @@
+omega=9 b=-1 c=-1 flip=1 unbalanced
+weights s=1 w1=362 w2=-92 w3=12
+10 -3 -> 6 11
+-100 57 -> -70 -87
+0 0 -> 0 0

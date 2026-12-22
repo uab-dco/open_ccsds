@@ -1,0 +1,4 @@
+bands=3 levels=2 operations=2
+op l=1 i=0 primary=0 secondary=1 balanced detail=2
+op l=2 i=0 primary=0 secondary=2 unbalanced detail=1
+outputs 0 2 1
