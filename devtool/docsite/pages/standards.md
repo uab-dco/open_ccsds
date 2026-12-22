@@ -12,6 +12,8 @@ The code is available on GitHub, in the [uab-dco/open_ccsds](https://github.com/
 repository, under the Apache-2.0 or BSD-3-Clause license, at your option. Releases are tagged
 there, starting with 1.0.0.
 
+<p class="latest-release"><a class="download" href="https://github.com/uab-dco/open_ccsds/releases/latest">Latest release</a></p>
+
 <p class="ci-badges">
   <a class="ci" data-workflow="ccsds121x0b3.yml" href="https://github.com/uab-dco/open_ccsds/actions/workflows/ccsds121x0b3.yml">121.0-B-3</a>
   <a class="ci" data-workflow="ccsds122x0b2.yml" href="https://github.com/uab-dco/open_ccsds/actions/workflows/ccsds122x0b2.yml">122.0-B-2</a>

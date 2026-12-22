@@ -265,10 +265,14 @@ body::before {
 .md-typeset .ci-badges .ci.fail { background: #e5534b; border-color: #e5534b; color: var(--space-deep); }
 
 /* The download links of the latest release at the top of a tools page. */
+.latest-release { margin: 0.8rem 0; }
+.latest-release a { display: inline-block; }
 .downloads { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin: 0.8rem 0 1.2rem; }
 .downloads__title { color: var(--muted); font-size: 0.7rem; margin-right: 0.2rem; }
+.md-typeset .latest-release .download,
 .md-typeset .downloads .download, .md-typeset .downloads > a {
   padding: 0.15rem 0.8rem; border: 1px solid var(--green); border-radius: 0.3rem;
   font-size: 0.7rem; font-weight: 700; line-height: 1.4; color: var(--green);
 }
+.md-typeset .latest-release .download:hover,
 .md-typeset .downloads .download:hover, .md-typeset .downloads > a:hover { background: var(--green); color: var(--space-deep); }

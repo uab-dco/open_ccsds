@@ -301,12 +301,19 @@ namespace internal {
 }
 
 /// @param[in] frame the parameters of the frame.
-/// @return Ok when the parameters are valid.
+/// @return Ok when the parameters are valid; InvalidParameter when a parameter is outside its range
+///         or, on a target with addresses narrower than 64 bits, when the arrays of the padded image
+///         could not be addressed (more than kMaxAddressableCoefficients coefficients).
 [[nodiscard]] inline Status validate_frame(const FrameParams &frame) noexcept {
     if (validate_image_params(frame.image) != Status::Ok ||
         frame.segment_blocks < kMinSegmentBlocks || frame.segment_blocks > kMaxSegmentBlocks ||
         frame.code_word_bytes < 1U || frame.code_word_bytes > kMaxCodeWordBytes) {
         return Status::InvalidParameter;
+    }
+    if constexpr (kNarrowAddresses) {
+        if (padded_pixel_count(image_geometry(frame.image)) > kMaxAddressableCoefficients) {
+            return Status::InvalidParameter;
+        }
     }
     SegmentHeader header; // Part 4 and the weights, checked as the header does
     header.has_part4 = true;

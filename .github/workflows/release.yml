@@ -180,4 +180,4 @@ jobs:
           cd assets
           sha256sum *.tar.gz *.zip > SHA256SUMS
           gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" \
-            --title "openCCSDS ${GITHUB_REF_NAME#v}" --generate-notes *.tar.gz *.zip SHA256SUMS
+            --title "openCCSDS ${GITHUB_REF_NAME#v}" --latest --generate-notes *.tar.gz *.zip SHA256SUMS
