@@ -1,0 +1,6 @@
+bytes 000000600000318c4300
+bits 80
+cut 5
+mandatory user=0 segments=65536 first=0 last=1 setup=1
+setup bands=65536 up=0 down=0 signed=0 depth=16 word=8 transform=0
+read truncated

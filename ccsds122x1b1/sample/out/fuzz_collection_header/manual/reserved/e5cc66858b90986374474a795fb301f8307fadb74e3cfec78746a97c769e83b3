@@ -1,0 +1,6 @@
+bytes 000000600000318c4300
+bits 80
+flip 67
+mandatory user=0 segments=65536 first=0 last=1 setup=1
+setup bands=65536 up=3 down=1 signed=1 depth=12 word=2 transform=3
+read invalid

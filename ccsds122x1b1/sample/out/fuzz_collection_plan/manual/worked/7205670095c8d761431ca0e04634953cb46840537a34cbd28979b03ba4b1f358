@@ -1,0 +1,21 @@
+valid
+R=3 first=1 last=0 collection 0 segments [0, 3) blocks 48
+R=3 first=0 last=0 collection 1 segments [3, 6) blocks 48
+R=3 first=0 last=0 collection 2 segments [6, 9) blocks 48
+R=3 first=0 last=0 collection 3 segments [9, 12) blocks 48
+R=3 first=0 last=0 collection 4 segments [12, 15) blocks 48
+R=3 first=0 last=0 collection 5 segments [15, 18) blocks 48
+R=3 first=0 last=0 collection 6 segments [18, 21) blocks 48
+R=3 first=0 last=0 collection 7 segments [21, 24) blocks 48
+R=3 first=0 last=0 collection 8 segments [24, 27) blocks 48
+R=3 first=0 last=0 collection 9 segments [27, 30) blocks 48
+R=3 first=0 last=0 collection 147 segments [441, 444) blocks 48
+R=3 first=0 last=0 collection 148 segments [444, 447) blocks 48
+R=3 first=0 last=0 collection 149 segments [447, 450) blocks 48
+R=3 first=0 last=0 collection 150 segments [450, 453) blocks 48
+R=3 first=0 last=0 collection 151 segments [453, 456) blocks 48
+R=3 first=0 last=0 collection 152 segments [456, 459) blocks 48
+R=3 first=0 last=0 collection 153 segments [459, 462) blocks 48
+R=3 first=0 last=0 collection 154 segments [462, 465) blocks 48
+R=3 first=0 last=0 collection 155 segments [465, 468) blocks 48
+R=2 first=0 last=1 collection 156 segments [468, 470) blocks 18

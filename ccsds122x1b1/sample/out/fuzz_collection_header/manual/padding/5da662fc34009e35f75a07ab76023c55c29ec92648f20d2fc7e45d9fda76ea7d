@@ -1,0 +1,4 @@
+bytes 0100010000000000
+bits 64
+mandatory user=1 segments=1 first=0 last=0 setup=0
+read ok

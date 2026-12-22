@@ -1,0 +1,8 @@
+valid
+R=2 first=1 last=0 collection 0 segments [0, 2) blocks 32 regions [0, 8) rows [0, 32)
+R=2 first=0 last=0 collection 1 segments [2, 4) blocks 32 regions [8, 16) rows [32, 64)
+R=2 first=0 last=0 collection 2 segments [4, 6) blocks 32 regions [16, 24) rows [64, 96)
+R=2 first=0 last=0 collection 3 segments [6, 8) blocks 32 regions [24, 32) rows [96, 128)
+R=2 first=0 last=0 collection 4 segments [8, 10) blocks 32 regions [32, 40) rows [128, 160)
+R=2 first=0 last=0 collection 5 segments [10, 12) blocks 32 regions [40, 48) rows [160, 192)
+R=1 first=0 last=1 collection 6 segments [12, 13) blocks 8 regions [48, 50) rows [192, 200)
