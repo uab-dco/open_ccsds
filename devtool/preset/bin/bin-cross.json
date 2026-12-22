@@ -1,0 +1,87 @@
+{
+  "version": 6,
+  "include": [
+    "../base.json"
+  ],
+  "configurePresets": [
+    {
+      "name": "bin-cross-armhf",
+      "displayName": "Optimized static build for 32-bit ARM, run under QEMU",
+      "inherits": "base",
+      "toolchainFile": "${sourceDir}/devtool/cmake/toolchain/linux-armhf.cmake",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "DCO_LTO": "OFF",
+        "CMAKE_EXE_LINKER_FLAGS": "-static",
+        "CMAKE_CXX_COMPILER": "arm-linux-gnueabihf-g++-14",
+        "DCO_WERROR": "OFF"
+      }
+    },
+    {
+      "name": "bin-cross-riscv64",
+      "displayName": "Optimized static build for RISC-V 64, run under QEMU",
+      "inherits": "base",
+      "toolchainFile": "${sourceDir}/devtool/cmake/toolchain/linux-riscv64.cmake",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "DCO_LTO": "OFF",
+        "CMAKE_EXE_LINKER_FLAGS": "-static",
+        "CMAKE_CXX_COMPILER": "riscv64-linux-gnu-g++-14",
+        "DCO_WERROR": "OFF"
+      }
+    },
+    {
+      "name": "bin-cross-powerpc",
+      "displayName": "Optimized static build for 32-bit big-endian PowerPC, run under QEMU",
+      "inherits": "base",
+      "toolchainFile": "${sourceDir}/devtool/cmake/toolchain/linux-powerpc.cmake",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "DCO_LTO": "OFF",
+        "CMAKE_EXE_LINKER_FLAGS": "-static",
+        "CMAKE_CXX_COMPILER": "powerpc-linux-gnu-g++-14",
+        "DCO_WERROR": "OFF"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "bin-cross-armhf",
+      "configurePreset": "bin-cross-armhf",
+      "jobs": 0
+    },
+    {
+      "name": "bin-cross-riscv64",
+      "configurePreset": "bin-cross-riscv64",
+      "jobs": 0
+    },
+    {
+      "name": "bin-cross-powerpc",
+      "configurePreset": "bin-cross-powerpc",
+      "jobs": 0
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "bin-cross-armhf",
+      "configurePreset": "bin-cross-armhf",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "bin-cross-riscv64",
+      "configurePreset": "bin-cross-riscv64",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "bin-cross-powerpc",
+      "configurePreset": "bin-cross-powerpc",
+      "output": {
+        "outputOnFailure": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+# Copyright (c) 2026 Miguel Hernández-Cabronero
+# Data Compression Observatory (DCO), Universitat Autònoma de Barcelona
+#
+# Tries the builds of the release binaries (release.yml) without publishing anything, when a push
+# to dev changes one of the files that make them.
+name: binaries
+
+on:
+  push:
+    branches: [dev]
+    paths:
+      - .github/workflows/release.yml
+      - .github/workflows/binaries.yml
+      - devtool/bin/dco-binaries
+      - devtool/bin/dco-package
+      - devtool/cmake/toolchain/**
+      - devtool/preset/bin/bin-cross.json
+      - devtool/container/Containerfile.cross
+
+permissions:
+  contents: read
+
+jobs:
+  try:
+    permissions:
+      contents: write # asked by the publishing job of release.yml, which does not run here
+    uses: ./.github/workflows/release.yml

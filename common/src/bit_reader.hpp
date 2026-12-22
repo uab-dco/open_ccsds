@@ -366,7 +366,9 @@ template <BitOrder Order> class BasicBitReader {
 
 static_assert(sizeof(BasicBitReader<BitOrder::MsbFirst>) <= 64,
               "BitReader state must stay within one cache line");
-static_assert(sizeof(BasicBitReader<BitOrder::MsbFirst>) == 40, "BitReader state is 40 bytes");
+// The exact size is a property of 64-bit pointers; on a 32-bit target only the bound above holds.
+static_assert(sizeof(void *) != 8 || sizeof(BasicBitReader<BitOrder::MsbFirst>) == 40,
+              "BitReader state is 40 bytes");
 
 /// Forward reader for MSB-first streams (CCSDS order).
 using BitReader = BasicBitReader<BitOrder::MsbFirst>;

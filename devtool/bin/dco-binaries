@@ -5,9 +5,10 @@
 # Make one archive of binaries per standard: its compressor and decompressor, taken from a build
 # directory, with the licenses. Software builds only.
 #
-# Usage: devtool/bin/dco-binaries <build dir> <architecture> [project...]
-#        (default projects: every standard of CMakeLists.txt)
-# Output: build/binaries/openccsds-<project>-<version>-linux-<architecture>.tar.gz
+# Usage: devtool/bin/dco-binaries <build dir> <platform> [project...]
+#        (platform: <system>-<architecture>, for example linux-x86_64, linux-aarch64, macos-arm64,
+#        windows-x86_64; default projects: every standard of CMakeLists.txt)
+# Output: build/binaries/openccsds-<project>-<version>-<platform>.tar.gz, or .zip for windows-*
 set -euo pipefail
 
 root=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
@@ -16,9 +17,9 @@ die() {
     echo "dco-binaries: $*" >&2
     exit 1
 }
-[ $# -ge 2 ] || die "usage: dco-binaries <build dir> <architecture> [project...]"
+[ $# -ge 2 ] || die "usage: dco-binaries <build dir> <platform> [project...]"
 build=$1
-arch=$2
+platform=$2
 shift 2
 [ -d "$build" ] || die "no such build directory: $build"
 
@@ -31,18 +32,23 @@ if [ $# -eq 0 ]; then
     set -- $(sed -n 's/^dco_add_project(\(ccsds[0-9a-z]*\).*/\1/p' CMakeLists.txt)
 fi
 
+case "$platform" in
+    windows-*) ext=.exe; archive=zip ;;
+    *) ext=; archive=tar ;;
+esac
+
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 mkdir -p build/binaries
 
 for project in "$@"; do
-    name=openccsds-$project-$version-linux-$arch
+    name=openccsds-$project-$version-$platform
     stage=$work/$name
     mkdir -p "$stage"
     found=0
     for tool in compress decompress; do
-        if [ -x "$build/${project}_$tool" ]; then
-            cp "$build/${project}_$tool" "$stage/"
+        if [ -f "$build/${project}_$tool$ext" ]; then
+            cp "$build/${project}_$tool$ext" "$stage/"
             found=$((found + 1))
         fi
     done
@@ -51,7 +57,11 @@ for project in "$@"; do
         continue
     fi
     cp LICENSE-APACHE LICENSE-BSD-3-Clause NOTICE "$stage/"
-    tar --sort=name --owner=0 --group=0 --numeric-owner --mtime="@$stamp" -C "$work" -cf - "$name" |
-        gzip -n >"build/binaries/$name.tar.gz"
-    echo "build/binaries/$name.tar.gz"
+    if [ "$archive" = zip ]; then
+        (cd "$work" && zip -q -r -X "$root/build/binaries/$name.zip" "$name")
+    else
+        tar --sort=name --owner=0 --group=0 --numeric-owner --mtime="@$stamp" -C "$work" -cf - "$name" |
+            gzip -n >"build/binaries/$name.tar.gz"
+    fi
+    echo "build/binaries/$name.${archive/tar/tar.gz}"
 done
