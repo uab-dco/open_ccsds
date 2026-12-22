@@ -5,13 +5,15 @@ Blue Books. A project of the Data Compression Observatory (DCO), Universitat Aut
 
 Author: Miguel Hernández-Cabronero.
 
-[![121.0-B-3](https://github.com/uab-dco/open_ccsds/actions/workflows/ccsds121x0b3.yml/badge.svg)](https://github.com/uab-dco/open_ccsds/actions/workflows/ccsds121x0b3.yml) [![123.0-B-2](https://github.com/uab-dco/open_ccsds/actions/workflows/ccsds123x0b2.yml/badge.svg)](https://github.com/uab-dco/open_ccsds/actions/workflows/ccsds123x0b2.yml) [![124.0-B-1](https://github.com/uab-dco/open_ccsds/actions/workflows/ccsds124x0b1.yml/badge.svg)](https://github.com/uab-dco/open_ccsds/actions/workflows/ccsds124x0b1.yml)
+[![121.0-B-3](https://github.com/uab-dco/open_ccsds/actions/workflows/ccsds121x0b3.yml/badge.svg)](https://github.com/uab-dco/open_ccsds/actions/workflows/ccsds121x0b3.yml) [![122.0-B-2](https://github.com/uab-dco/open_ccsds/actions/workflows/ccsds122x0b2.yml/badge.svg)](https://github.com/uab-dco/open_ccsds/actions/workflows/ccsds122x0b2.yml) [![122.1-B-1](https://github.com/uab-dco/open_ccsds/actions/workflows/ccsds122x1b1.yml/badge.svg)](https://github.com/uab-dco/open_ccsds/actions/workflows/ccsds122x1b1.yml) [![123.0-B-2](https://github.com/uab-dco/open_ccsds/actions/workflows/ccsds123x0b2.yml/badge.svg)](https://github.com/uab-dco/open_ccsds/actions/workflows/ccsds123x0b2.yml) [![124.0-B-1](https://github.com/uab-dco/open_ccsds/actions/workflows/ccsds124x0b1.yml/badge.svg)](https://github.com/uab-dco/open_ccsds/actions/workflows/ccsds124x0b1.yml)
 
 ## Standards
 
 | Directory | Standard | Title | Issue |
 |---|---|---|---|
 | [`ccsds121x0b3/`](ccsds121x0b3/) | CCSDS 121.0-B-3 | Lossless Data Compression | Blue Book, August 2020 |
+| [`ccsds122x0b2/`](ccsds122x0b2/) | CCSDS 122.0-B-2 | Image Data Compression | Blue Book, September 2017, with corrigendum |
+| [`ccsds122x1b1/`](ccsds122x1b1/) | CCSDS 122.1-B-1 | Spectral Preprocessing Transform for Multispectral and Hyperspectral Image Compression | Blue Book, September 2017, with corrigendum |
 | [`ccsds123x0b2/`](ccsds123x0b2/) | CCSDS 123.0-B-2 | Low-Complexity Lossless and Near-Lossless Multispectral and Hyperspectral Image Compression | Blue Book, February 2019, with corrigenda |
 | [`ccsds124x0b1/`](ccsds124x0b1/) | CCSDS 124.0-B-1 | Robust Compression of Fixed-Length Housekeeping Data | Blue Book, February 2023 |
 
@@ -66,6 +68,9 @@ Every interesting case is written once and used by every kind of test (method in
 - Shared parts live in `common/` (MSB-first bit packing, bit readers and writers, sample input
   and output, contract checks) and are used by every standard; the build tools, the fuzz driver and
   the presets live in `devtool/`.
+- Standards that build on each other are composed through a small public interface instead of
+  shared internals: for example `ccsds122x1b1` (spectral transform) codes each band through the
+  band interface of `ccsds122x0b2` (image coder).
 - Each library keeps the choices of the standard as explicit parameters (coder, prediction mode,
   error limits, byte order, sample layout), so an option of the text is one value, not a code path
   to copy.
@@ -105,6 +110,8 @@ header given without an image is reproduced.
 | CCSDS 121.0-B-3 | compressed files | 3186 of 3186 identical |
 |  | headers (images not used) | 3509 of 3509 identical |
 |  | files the test data require to be refused | 13707 of 13707 refused |
+| CCSDS 122.0-B-2 | compressed images (test data of the earlier issue B-1) | 83 of 86 identical as distributed (see the note) |
+| CCSDS 122.1-B-1 | none | no test vectors used |
 | CCSDS 123.0-B-2 | compressed images | 2036 of 2038 identical (see the note) |
 |  | headers | 10000 of 10000 identical |
 |  | files the test data require to be refused | 9471 of 9554 refused (757 of them in a separate run, over 2^26 samples); the 83 accepted are reproduced byte for byte by the compressor, and no clause of the standard was found that they break (for 17 of them the data themselves show that the header is valid) |
