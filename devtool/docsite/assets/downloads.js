@@ -1,10 +1,12 @@
 /* The download links of the latest release at the top of each tools page: one button per archive of
-   the standard (binaries per architecture, source package) and the checksums. Without the answer of
-   GitHub the box keeps its link to the page of the latest release. */
+   the standard (binaries per platform, source package) and the checksums; and the link to the page
+   of the latest release on the Standards page. Without the answer of GitHub they keep their link to
+   the releases page. */
 (function () {
   var boxes = document.querySelectorAll(".downloads");
-  if (!boxes.length) { return; }
-  var key = "release:latest";
+  var links = document.querySelectorAll(".latest-release a");
+  if (!boxes.length && !links.length) { return; }
+  var key = "release:latest2";
 
   var platforms = [
     ["-linux-x86_64", "Linux x86_64"],
@@ -32,6 +34,10 @@
   }
 
   function render(release) {
+    links.forEach(function (link) {
+      link.textContent = "Latest release " + release.tag_name;
+      link.href = release.html_url;
+    });
     boxes.forEach(function (box) {
       var prefix = "openccsds-" + box.dataset.standard + "-";
       var archives = release.assets.filter(function (a) { return a.name.indexOf(prefix) === 0; });
@@ -54,7 +60,7 @@
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (release) {
       if (release && release.assets) {
-        sessionStorage.setItem(key, JSON.stringify({ tag_name: release.tag_name, assets: release.assets.map(function (a) {
+        sessionStorage.setItem(key, JSON.stringify({ tag_name: release.tag_name, html_url: release.html_url, assets: release.assets.map(function (a) {
           return { name: a.name, browser_download_url: a.browser_download_url };
         }) }));
         render(release);
