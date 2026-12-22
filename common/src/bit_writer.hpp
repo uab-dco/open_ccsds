@@ -263,7 +263,9 @@ template <BitOrder Order> class BasicBitWriter {
 
 static_assert(sizeof(BasicBitWriter<BitOrder::MsbFirst>) <= 64,
               "BitWriter state must stay within one cache line");
-static_assert(sizeof(BasicBitWriter<BitOrder::MsbFirst>) == 40, "BitWriter state is 40 bytes");
+// The exact size is a property of 64-bit pointers; on a 32-bit target only the bound above holds.
+static_assert(sizeof(void *) != 8 || sizeof(BasicBitWriter<BitOrder::MsbFirst>) == 40,
+              "BitWriter state is 40 bytes");
 
 /// Writer for MSB-first streams (CCSDS order).
 using BitWriter = BasicBitWriter<BitOrder::MsbFirst>;
