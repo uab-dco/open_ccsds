@@ -1,0 +1,16 @@
+
+Header is as follows
+
+large_b                                = 2
+preprocessor_status                    = 1
+predictor_type                         = 1
+mapper_type                            = 0
+data_sense                             = 1
+n                                      = 2
+large_j                                = 64
+restricted_code_options                = 1
+r                                      = 4096
+large_n                                = 700
+
+Header created successfully
+
