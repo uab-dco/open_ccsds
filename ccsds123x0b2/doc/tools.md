@@ -1,5 +1,7 @@
 # CCSDS 123.0-B-2 tools
 
+<div class="downloads" id="download" data-standard="ccsds123x0b2"><a href="https://github.com/uab-dco/open_ccsds/releases/latest">Download the latest release</a></div>
+
 CCSDS 123.0-B-2 compresses multispectral and hyperspectral images, lossless or near-lossless. This
 page describes how to use this implementation of it: the [library](#library) and the two
 command-line [tools](#tools). The [overview](architecture.md) explains how it is built.

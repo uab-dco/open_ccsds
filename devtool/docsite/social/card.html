@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<!-- Social card of the repository and the site, 1280 x 640 (the repository card template: content inside a
+     40pt border). Render it to ../assets/social-card.png with:
+     chromium --headless --hide-scrollbars --force-device-scale-factor=1 --window-size=1280,640 \
+       --screenshot=../assets/social-card.png file://$PWD/card.html -->
+<html><head><meta charset="utf-8"><style>
+:root { --blue:#4ea8ff; --green:#3ddc97; --ink:#e8eefb; --muted:#9aabc9; }
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 1280px; height: 640px; overflow: hidden; }
+body { position: relative; font-family: "URW Gothic", "Century Gothic", "Liberation Sans", Arial, sans-serif;
+  background: radial-gradient(120% 120% at 50% 20%, #0f1a33 0%, #0a1020 55%, #060b17 100%); color: var(--ink); }
+.stars { position: absolute; inset: -200px; background: url("../assets/stars.svg") center / 1500px no-repeat; opacity: .9; }
+/* the horizon of the Earth, as on the site */
+.earth { position: absolute; left: calc(50% - 1800px); top: 585px; width: 3600px; height: 900px; border-radius: 50%;
+  background: #060b17; border-top: 3px solid var(--green); box-shadow: 0 -6px 26px -4px rgba(61,220,151,.45); }
+.content { position: absolute; left: 80px; right: 80px; top: 84px; height: 476px; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center; }
+svg.sat { width: 290px; height: auto; margin-bottom: 8px; }
+h1 { font-size: 126px; line-height: 1; font-weight: 700; color: var(--blue); letter-spacing: -1px; }
+h1 span { color: var(--green); }
+.tag { margin-top: 18px; font-size: 31px; line-height: 1.3; color: var(--ink); }
+.chips { margin-top: 26px; display: flex; gap: 14px; }
+.chips b { font-weight: 700; font-size: 22px; color: var(--green); border: 2px solid var(--green); border-radius: 8px; padding: 5px 15px; background: rgba(61,220,151,.07); }
+.credit { margin-top: 22px; font-size: 21px; color: var(--muted); }
+</style></head><body>
+<div class="stars"></div><div class="earth"></div>
+<div class="content">
+  <svg class="sat" viewBox="114 0 64 28" fill="none" stroke="#4ea8ff" stroke-width="1.1" stroke-linejoin="round">
+    <g transform="translate(15 0)"><path d="M131 7 V4"/><circle cx="131" cy="2.4" r="1.6"/>
+    <rect x="121" y="7" width="20" height="20" rx="2.5"/><path d="M121 17 H117 M141 17 H145"/>
+    <rect x="101" y="11" width="16" height="12" rx="1"/><rect x="145" y="11" width="16" height="12" rx="1"/>
+    <path d="M106.3 11 V23 M111.7 11 V23 M150.3 11 V23 M155.7 11 V23" stroke-width="0.7"/></g>
+  </svg>
+  <h1>open<span>CCSDS</span></h1>
+  <p class="tag">Open, compliant C++ HLS implementations<br>of the CCSDS data compression standards</p>
+  <div class="chips"><b>121.0-B-3</b><b>122.0-B-2</b><b>122.1-B-1</b><b>123.0-B-2</b><b>124.0-B-1</b></div>
+  <p class="credit">Data Compression Observatory &middot; dco.uab.cat</p>
+</div>
+</body></html>

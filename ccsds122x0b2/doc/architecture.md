@@ -1,5 +1,7 @@
 # CCSDS 122.0-B-2 overview
 
+<div class="downloads" data-standard="ccsds122x0b2"><a href="https://github.com/uab-dco/open_ccsds/releases/latest">Download the latest release</a></div>
+
 CCSDS 122.0-B-2 (September 2017, EC1), Image Data Compression, compresses images with a
 three-level 2-D wavelet transform followed by a bit-plane coder. It works from lossless coding to
 a fixed rate, and it cuts an image into segments that are coded on their own.

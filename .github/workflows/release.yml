@@ -3,12 +3,18 @@
 #
 # A release is made by pushing a tag vMAJOR.MINOR.PATCH that matches the file VERSION.
 # It holds, per standard, the source package and one archive of binaries (compressor and
-# decompressor) for each architecture. Software builds only.
+# decompressor) for each platform: Linux on x86_64, aarch64, RISC-V 64, 32-bit ARM and 32-bit big-endian PowerPC, macOS on arm64 and
+# x86_64, and Windows on x86_64. Software builds only.
+#
+# The builds and tests also run, without publishing, when binaries.yml calls this file: a push to dev
+# of one of the files that build the binaries, so that a change can be tried before a tag.
 name: release
 
 on:
   push:
     tags: ['v[0-9]+.[0-9]+.[0-9]+']
+  workflow_call:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -19,6 +25,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Check the tag against the version
+        if: startsWith(github.ref, 'refs/tags/v')
         run: |
           version=$(head -n 1 VERSION)
           [ "v$version" = "$GITHUB_REF_NAME" ] || { echo "tag $GITHUB_REF_NAME, version $version"; exit 1; }
@@ -29,7 +36,10 @@ jobs:
           name: source
           path: build/package/*.tar.gz
 
-  binaries:
+  # Linux on the architectures of the runners: static binaries, so that they do not depend on the
+  # C library of the machine; without link-time optimization, because the static binaries made
+  # with it crash at start.
+  binaries-linux:
     strategy:
       matrix:
         include:
@@ -44,8 +54,6 @@ jobs:
       - uses: actions/checkout@v4
       - name: Build the toolchain image
         run: devtool/bin/dco-run build-base
-      # Static, so that the binaries do not depend on the C library of the machine; without
-      # link-time optimization, because the static binaries made with it crash at start.
       - name: Build, statically linked, optimized
         run: >
           devtool/bin/dco-run bash -c
@@ -54,14 +62,135 @@ jobs:
       - name: Test
         run: devtool/bin/dco-run ctest --test-dir build/bin-fast -j4 --output-on-failure
       - name: Archives of binaries
-        run: devtool/bin/dco-binaries build/bin-fast ${{ matrix.arch }}
+        run: devtool/bin/dco-binaries build/bin-fast linux-${{ matrix.arch }}
       - uses: actions/upload-artifact@v4
         with:
-          name: binaries-${{ matrix.arch }}
-          path: build/binaries/*.tar.gz
+          name: binaries-linux-${{ matrix.arch }}
+          path: build/binaries/*
+
+  # Other processors, cross compiled in the container and tested under QEMU user mode. The 32-bit
+  # targets cannot build the test harnesses whose reference models use 128-bit integers (the
+  # harnesses of 122.1-B-1, parts of those of 121.0-B-3 and 123.0-B-2): the build keeps going past
+  # them, every tool must exist, and the tests that cannot be built are excluded by name.
+  binaries-cross:
+    strategy:
+      matrix:
+        include:
+          - preset: bin-cross-riscv64
+            platform: linux-riscv64
+            exclude: '^$'
+          - preset: bin-cross-armhf
+            platform: linux-armv7hf
+            exclude: 'ccsds122x1b1|ccsds121x0b3_(expected|roundtrip_on_encoder_cases|encoder_on_roundtrip_cases|fuzz_(container|decode|encoder|reference_selftest|roundtrip))|ccsds123x0b2_fuzz_(predictor_(decode|extreme|params|reference|roundtrip)|sample_adaptive_(decode|extreme|params|reference|roundtrip)|tools_roundtrip)'
+          - preset: bin-cross-powerpc
+            platform: linux-powerpc
+            exclude: 'ccsds122x1b1|ccsds121x0b3_(expected|roundtrip_on_encoder_cases|encoder_on_roundtrip_cases|fuzz_(container|decode|encoder|reference_selftest|roundtrip))|ccsds123x0b2_fuzz_(predictor_(decode|extreme|params|reference|roundtrip)|sample_adaptive_(decode|extreme|params|reference|roundtrip)|tools_roundtrip)'
+    runs-on: ubuntu-24.04
+    env:
+      DCO_ENGINE: docker
+    steps:
+      - uses: actions/checkout@v4
+      # The tests of the tools run the executables from CMake scripts: the machine must be able to
+      # run foreign executables by itself, containers included. The packages of QEMU register all
+      # the processors; the docker action does not know 32-bit PowerPC.
+      - name: Run foreign executables
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y qemu-user-static
+      - name: Build the toolchain images
+        run: |
+          devtool/bin/dco-run build-base
+          devtool/bin/dco-run build-cross
+      - name: Build
+        env:
+          DCO_IMAGE: localhost/dco-cross:latest
+        run: >
+          devtool/bin/dco-run bash -c
+          'cmake --preset ${{ matrix.preset }} &&
+          { cmake --build --preset ${{ matrix.preset }} -- -k 0 || true; }'
+      - name: Every tool is built
+        run: |
+          count=$(ls build/${{ matrix.preset }}/ccsds*_compress build/${{ matrix.preset }}/ccsds*_decompress | wc -l)
+          [ "$count" -eq 10 ] || { echo "$count tools of 10"; exit 1; }
+      - name: Test
+        env:
+          DCO_IMAGE: localhost/dco-cross:latest
+        run: >
+          devtool/bin/dco-run ctest --test-dir build/${{ matrix.preset }} -E '${{ matrix.exclude }}'
+          -j4 --output-on-failure
+      - name: Archives of binaries
+        run: devtool/bin/dco-binaries build/${{ matrix.preset }} ${{ matrix.platform }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: binaries-${{ matrix.platform }}
+          path: build/binaries/*
+
+  # macOS: the Apple compiler, with the system C++ library. Warnings are not errors here: the
+  # warnings of the Apple compiler are not those of the pinned toolchain.
+  binaries-macos:
+    strategy:
+      matrix:
+        include:
+          - runner: macos-15
+            arch: arm64
+          - runner: macos-15-intel
+            arch: x86_64
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tools
+        run: brew install ninja gnu-tar
+      - name: Build, optimized
+        run: >
+          cmake -S . -B build/release -G Ninja -DCMAKE_BUILD_TYPE=Release -DDCO_LTO=OFF
+          -DDCO_WERROR=OFF -DCMAKE_OSX_DEPLOYMENT_TARGET=14.0 &&
+          cmake --build build/release
+      - name: Test
+        run: ctest --test-dir build/release -j4 --output-on-failure
+      - name: Archives of binaries
+        run: |
+          export PATH="$(brew --prefix gnu-tar)/libexec/gnubin:$PATH"
+          devtool/bin/dco-binaries build/release macos-${{ matrix.arch }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: binaries-macos-${{ matrix.arch }}
+          path: build/binaries/*
+
+  # Windows: Clang of MSYS2, statically linked, so that the executables need no libraries.
+  binaries-windows:
+    runs-on: windows-2025
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: CLANG64
+          update: true
+          install: >-
+            git zip
+            mingw-w64-clang-x86_64-toolchain
+            mingw-w64-clang-x86_64-cmake
+            mingw-w64-clang-x86_64-ninja
+      - name: Build, optimized, statically linked
+        run: |
+          git config --global --add safe.directory '*'
+          cmake -S . -B build/release -G Ninja -DCMAKE_BUILD_TYPE=Release -DDCO_LTO=OFF \
+            -DDCO_WERROR=OFF -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_EXE_LINKER_FLAGS=-static
+          cmake --build build/release -- -k 0
+      - name: Test
+        run: ctest --test-dir build/release -j4 --output-on-failure
+      - name: Archives of binaries
+        run: devtool/bin/dco-binaries build/release windows-x86_64
+      - uses: actions/upload-artifact@v4
+        with:
+          name: binaries-windows-x86_64
+          path: build/binaries/*
 
   publish:
-    needs: [source, binaries]
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [source, binaries-linux, binaries-cross, binaries-macos, binaries-windows]
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -75,6 +204,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd assets
-          sha256sum *.tar.gz > SHA256SUMS
+          sha256sum *.tar.gz *.zip > SHA256SUMS
           gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" \
-            --title "openCCSDS ${GITHUB_REF_NAME#v}" --generate-notes *.tar.gz SHA256SUMS
+            --title "openCCSDS ${GITHUB_REF_NAME#v}" --latest --generate-notes *.tar.gz *.zip SHA256SUMS
