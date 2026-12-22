@@ -1,0 +1,5 @@
+ok V=0 bits=21 M=00 I=00
+invalid
+ok V=0 bits=7 M=- I=-
+ok V=1 bits=7 M=- I=-
+ok V=4 bits=10 M=01 I=01
